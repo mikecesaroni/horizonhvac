@@ -28,7 +28,18 @@ export function wireQuoteForm(form: HTMLFormElement) {
       });
       if (!res.ok) throw new Error("Request failed");
 
+      // Meta records the conversion here. Google did not: GA4 was seeing the
+      // pageview and then nothing, so every form submission was invisible on the
+      // Google side while Meta counted it.
+      //
+      // Both calls are optional. The Meta pixel loads only on the ad landing
+      // pages, and the GA4 tag is injected at the hosting layer rather than from
+      // this repo, so either can legitimately be absent and neither should throw.
       (window as any).fbq?.("track", "Lead");
+      (window as any).gtag?.("event", "generate_lead", {
+        form_location: window.location.pathname,
+        service_type: (payload as Record<string, unknown>).serviceType ?? "unspecified",
+      });
 
       form.reset();
       statusEl.textContent = "Thanks! We'll be in touch shortly.";
