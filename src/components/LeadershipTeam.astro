@@ -1,0 +1,97 @@
+---
+import { Image, getImage } from "astro:assets";
+import { leaders } from "../data/leadership";
+
+const businessId = "https://horizonhvacinc.com/#business";
+const aboutUrl = new URL("/about/", Astro.site).href;
+
+const portraits = await Promise.all(
+  leaders.map(async (leader) => {
+    // Same transform as the <Image> below so the schema URL is a file the page serves.
+    // Height is omitted so each portrait keeps its own aspect ratio.
+    const optimized = await getImage({
+      src: leader.image,
+      width: 720,
+      widths: [360, 540, 720],
+      sizes: "(min-width: 768px) 280px, 100vw",
+      layout: "constrained",
+      fit: "cover",
+      position: "center",
+    });
+    return {
+      leader,
+      imageUrl: new URL(optimized.src, Astro.site).href,
+    };
+  }),
+);
+
+const graph: Record<string, unknown>[] = portraits.map(({ leader, imageUrl }) => ({
+  "@type": "Person",
+  "@id": new URL(`/about/#${leader.id}`, Astro.site).href,
+  name: leader.name,
+  jobTitle: leader.jobTitle,
+  image: imageUrl,
+  url: aboutUrl,
+  description: leader.bio.join(" "),
+  worksFor: { "@id": businessId },
+}));
+
+const founders = portraits.filter(({ leader }) => leader.founder);
+if (founders.length > 0) {
+  const founderRefs = founders.map(({ leader }) => ({
+    "@id": new URL(`/about/#${leader.id}`, Astro.site).href,
+  }));
+  graph.push({
+    "@type": "HVACBusiness",
+    "@id": businessId,
+    founder: founderRefs.length === 1 ? founderRefs[0] : founderRefs,
+  });
+}
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": graph,
+};
+---
+
+<section class="bg-white pb-16" aria-labelledby="meet-the-team">
+  <div class="mx-auto max-w-5xl px-4">
+    <h2 id="meet-the-team" class="text-center text-3xl font-extrabold uppercase text-brand-green sm:text-4xl">
+      Meet the Team
+    </h2>
+
+    <div class="mt-12 space-y-10">
+      {
+        portraits.map(({ leader }) => (
+          <article
+            id={leader.id}
+            class="grid overflow-hidden rounded-2xl border-2 border-brand-green/30 bg-white shadow-sm md:grid-cols-[17.5rem_minmax(0,1fr)]"
+          >
+            <div class="bg-brand-green/5">
+              <Image
+                src={leader.image}
+                alt={leader.imageAlt}
+                width={720}
+                widths={[360, 540, 720]}
+                sizes="(min-width: 768px) 280px, 100vw"
+                layout="constrained"
+                class="aspect-[3/4] w-full object-cover object-center"
+              />
+            </div>
+            <div class="px-6 py-7 sm:px-8 sm:py-9 lg:px-10">
+              <h3 class="text-2xl font-extrabold text-brand-ink sm:text-3xl">{leader.heading}</h3>
+              <p class="mt-2 font-semibold text-brand-green">{leader.title}</p>
+              <div class="mt-3 h-0.5 w-16 bg-brand-gold" aria-hidden="true"></div>
+              <div class="mt-5 space-y-4 leading-relaxed text-brand-ink/80">
+                {leader.bio.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
