@@ -91,6 +91,30 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "boiler-repair-replacement",
+    name: "Boiler Repair & Replacement",
+    summary: "Boiler repair and replacement for Rhode Island homes.",
+    description: "No heat, a leaking boiler, or a system that keeps shutting down. We find the cause and talk through repair or replacement.",
+    metaTitle: "Boiler Repair & Replacement in Rhode Island | Horizon HVAC",
+    metaDescription:
+      "No heat or a leaking boiler? Horizon HVAC repairs and replaces boilers across Rhode Island. Call 401-425-9879.",
+    signs: [],
+    whatWeDo: [],
+    faqs: [],
+  },
+  {
+    slug: "furnace-replacement",
+    name: "Furnace Replacement",
+    summary: "Furnace replacement when repair is no longer the better value.",
+    description: "A clear repair-or-replace conversation, then a new furnace installed and tested if replacement is the right move.",
+    metaTitle: "Furnace Replacement in Rhode Island | Horizon HVAC",
+    metaDescription:
+      "Old or failing furnace? Horizon HVAC installs replacement furnaces across Rhode Island. Call 401-425-9879.",
+    signs: [],
+    whatWeDo: [],
+    faqs: [],
+  },
+  {
     slug: "ac-repair",
     name: "AC Repair",
     summary: "Fast, reliable air conditioning repair.",
@@ -131,6 +155,18 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "ac-installation",
+    name: "AC Installation",
+    summary: "Central air and ductless AC installation, sized to the house.",
+    description: "Central air and ductless cooling, sized to the house and tested before we leave.",
+    metaTitle: "AC Installation in Rhode Island | Horizon HVAC",
+    metaDescription:
+      "Central air and ductless AC installation for Rhode Island homes, sized properly and installed right. Call Horizon HVAC 401-425-9879.",
+    signs: [],
+    whatWeDo: [],
+    faqs: [],
+  },
+  {
     slug: "installation",
     name: "System Installation",
     summary: "New HVAC system installation.",
@@ -168,12 +204,24 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "heat-pump-installation",
+    name: "Heat Pump Installation",
+    summary: "Ductless and ducted heat pumps, including Mitsubishi Electric.",
+    description: "Heat pumps that heat and cool, including Mitsubishi Electric ductless systems, sized to the house.",
+    metaTitle: "Heat Pump Installation in Rhode Island | Horizon HVAC",
+    metaDescription:
+      "Ductless and ducted heat pump installation for Rhode Island homes, including Mitsubishi Electric. Call Horizon HVAC at 401-425-9879.",
+    signs: [],
+    whatWeDo: [],
+    faqs: [],
+  },
+  {
     slug: "ductless-mini-splits",
     name: "Ductless Mini-Splits",
     summary: "Ductless mini-split and heat pump installation & repair.",
     description:
       "Ductless mini-split systems heat and cool room by room without ductwork, ideal for older Rhode Island homes, additions, finished attics, and any space a duct run was never going to reach.",
-    metaTitle: "Ductless Mini-Split Installation & Repair in Rhode Island | Horizon HVAC",
+    metaTitle: "Ductless Mini-Split Install & Repair in RI | Horizon HVAC",
     metaDescription:
       "Ductless mini-split and heat pump installation, repair, and service across Rhode Island. Room-by-room comfort without ductwork, with Clean Heat RI rebate help.",
     signs: [
@@ -212,5 +260,17 @@ export const services: Service[] = [
         a: "Yes. We repair and maintain ductless systems of every brand and age, whether or not Horizon HVAC installed them.",
       },
     ],
+  },
+  {
+    slug: "oil-to-gas-conversion",
+    name: "Oil to Gas Conversion",
+    summary: "Help deciding whether leaving oil heat makes sense for your house.",
+    description: "We help you sort out whether switching from oil heat makes sense, and what the equipment side would involve.",
+    metaTitle: "Oil to Gas Conversion in Rhode Island | Horizon HVAC",
+    metaDescription:
+      "Thinking about switching from oil heat? Horizon HVAC helps Rhode Island homeowners sort out the equipment side. Call 401-425-9879.",
+    signs: [],
+    whatWeDo: [],
+    faqs: [],
   },
 ];

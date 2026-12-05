@@ -10,7 +10,7 @@ const SITE = "https://horizonhvacinc.com";
 
 export const GET: APIRoute = () => {
   const serviceLines = services
-    .map((s) => `- [${s.name}](${SITE}/services/${s.slug}): ${s.summary}`)
+    .map((s) => `- [${s.name}](${SITE}/services/${s.slug}/): ${s.summary}`)
     .join("\n");
 
   const townList = serviceAreas.map((a) => a.name.replace(", RI", "")).join(", ");
@@ -28,14 +28,14 @@ ${serviceLines}
 
 ## Key pages
 
-- [Emergency HVAC service](${SITE}/emergency): no-heat and no-cool response, what counts as an emergency, and what to do while you wait.
-- [Maintenance plans](${SITE}/maintenance-plans): Comfort Club membership tiers from $24/month, tune-up visits, priority scheduling, and repair discounts.
-- [Licensing and credentials](${SITE}/credentials): License and registration numbers, insurance, and independent lookup tools to verify them.
-- [Service areas](${SITE}/service-areas): Town-by-town coverage across Rhode Island.
-- [Financing options](${SITE}/financing)
-- [About Horizon HVAC](${SITE}/about)
-- [Contact and free estimate](${SITE}/contact)
-- [Blog and homeowner guides](${SITE}/blog)
+- [Emergency HVAC service](${SITE}/emergency/): no-heat and no-cool response, what counts as an emergency, and what to do while you wait.
+- [Maintenance plans](${SITE}/maintenance-plans/): Comfort Club membership tiers from $24/month, tune-up visits, priority scheduling, and repair discounts.
+- [Licensing and credentials](${SITE}/credentials/): License and registration numbers, insurance, and independent lookup tools to verify them.
+- [Service areas](${SITE}/service-areas/): Town-by-town coverage across Rhode Island.
+- [Financing options](${SITE}/financing/)
+- [About Horizon HVAC](${SITE}/about/)
+- [Contact and free estimate](${SITE}/contact/)
+- [Blog and homeowner guides](${SITE}/blog/)
 
 ## Towns served
 

@@ -1,5 +1,6 @@
 ---
 title: "What Drives the Cost of Replacing a Furnace in Rhode Island"
+seoTitle: "Furnace Replacement Cost in Rhode Island | Horizon HVAC"
 description: "What actually moves the price of a furnace replacement in Rhode Island, what a quote should itemize, and the rebates and questions that change the final number."
 pubDate: 2026-08-28
 faqs:
@@ -66,4 +67,4 @@ It is also worth asking whether a heat pump makes sense in place of a like-for-l
 
 The only way to get an accurate figure is to have someone look at the actual system, measure the house, and write it down. Anyone quoting a furnace replacement over the phone without seeing it is guessing, and the guess will be corrected upward later.
 
-Horizon HVAC provides written, itemized quotes on replacement work across Rhode Island, and will tell you plainly when a repair is the better value than a replacement. Call **401-425-9879** or [request a free estimate](/contact). Financing options are outlined on our [financing page](/financing), and we help homeowners apply Clean Heat RI rebates to qualifying installations.
+Horizon HVAC provides written, itemized quotes on replacement work across Rhode Island, and will tell you plainly when a repair is the better value than a replacement. Call **401-425-9879** or [request a free estimate](/contact/). Financing options are outlined on our [financing page](/financing/), and we help homeowners apply Clean Heat RI rebates to qualifying installations.

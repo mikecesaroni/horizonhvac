@@ -37,7 +37,16 @@ const { transparent = false } = Astro.props;
 
   <div id="header-inner" class="header-inner mx-auto max-w-7xl flex items-center justify-between px-4 py-3">
     <a href="/" class="flex items-center shrink-0">
-      <Image id="logo-img" src={logo} alt="Horizon HVAC" class="logo-img h-16 w-auto" />
+      <Image
+        id="logo-img"
+        src={logo}
+        alt="Horizon HVAC"
+        width={400}
+        height={267}
+        loading="eager"
+        fetchpriority="high"
+        class="logo-img h-16 w-auto"
+      />
     </a>
 
     <nav class="hidden lg:flex items-center gap-3 xl:gap-5 mx-3 text-white font-semibold uppercase text-xs xl:text-sm whitespace-nowrap" aria-label="Primary">
@@ -98,12 +107,19 @@ const { transparent = false } = Astro.props;
 
   <nav id="mobile-nav" class="hidden lg:hidden bg-brand-green-dark px-4 pb-4" aria-label="Mobile">
     {navItems.map((item) => (
-      <a href={item.href} class="block py-2 text-white border-b border-white/10">
-        {item.label}
-      </a>
+      <>
+        <a href={item.href} class="block py-2 text-white border-b border-white/10">
+          {item.label}
+        </a>
+        {item.children?.map((child) => (
+          <a href={child.href} class="block border-b border-white/10 py-2 pl-4 text-sm text-white/80">
+            {child.label}
+          </a>
+        ))}
+      </>
     ))}
     <a
-      href="/contact"
+      href="/contact/"
       class="mt-3 block rounded-md bg-brand-gold px-5 py-2 text-center font-semibold text-brand-ink"
     >
       Book Now

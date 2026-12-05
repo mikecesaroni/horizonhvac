@@ -6,19 +6,19 @@ import { services } from "../../data/services";
 
 <BaseLayout
   title="Services"
-  fullTitle="HVAC Services in Rhode Island | Heating & Cooling | Horizon HVAC"
+  fullTitle="Heating & Cooling Services in RI | Horizon HVAC"
   description="Emergency HVAC, heating repair, AC repair, system installation, and maintenance plans, Horizon HVAC serves all of Rhode Island."
 >
   <PageHero
     eyebrow="What We Do"
     title="Our Services"
-    breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }]}
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services/" }]}
   />
   <section class="mx-auto max-w-6xl px-4 py-16">
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {services.map((service) => (
         <a
-          href={`/services/${service.slug}`}
+          href={`/services/${service.slug}/`}
           class="rounded-xl border border-brand-green/10 p-6 hover:shadow-md transition-shadow"
         >
           <h2 class="text-xl font-bold text-brand-ink">{service.name}</h2>

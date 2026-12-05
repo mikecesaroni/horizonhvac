@@ -1,5 +1,6 @@
 ---
 title: "Is It Worth Repairing a 15-Year-Old Air Conditioner, or Should You Replace It?"
+seoTitle: "Repair or Replace a 15-Year-Old AC? | Horizon HVAC"
 description: "A straight framework for the repair-versus-replace decision on an aging AC, including the R-22 refrigerant problem that quietly decides it for a lot of Rhode Island homes."
 pubDate: 2026-08-28
 faqs:
@@ -61,4 +62,4 @@ Replace on your own timeline and you can get multiple quotes, compare equipment 
 
 Ask any contractor to quote both paths, the repair and the replacement, and to tell you what refrigerant your system uses. A contractor unwilling to price the repair, or one who leads with the replacement quote before diagnosing, is answering a different question than the one you asked.
 
-Horizon HVAC gives you both numbers and an honest read on which makes sense for your specific system. Call **401-425-9879**, or [request a free estimate](/contact). If you'd rather have the system inspected before deciding, say so when you call and we'll come look at it first.
+Horizon HVAC gives you both numbers and an honest read on which makes sense for your specific system. Call **401-425-9879**, or [request a free estimate](/contact/). If you'd rather have the system inspected before deciding, say so when you call and we'll come look at it first.
