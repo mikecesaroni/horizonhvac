@@ -65,6 +65,8 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta name="twitter:image" content={ogImageURL} />
 
     <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+    <!-- Shared Google tag + conversion tracking. IDs live in public/horizon-tracking.js -->
+    <script is:inline src="/horizon-tracking.js?v=1"></script>
     <slot name="head" />
   </head>
   <body class:list={["bg-white text-brand-ink", minimal && "flex min-h-screen flex-col"]}>
@@ -97,17 +99,6 @@ const ogImageURL = new URL(ogImage, Astro.site);
       </>
     )}
     <QuoteFormModal />
-
-    <!-- GA4 (G-B6D1EHPWWY) is injected by Netlify, not this repo. Record phone taps when it is present.
-         The quote form already sends generate_lead from quoteForm.ts. -->
-    <script is:inline>
-      document.addEventListener("click", function (e) {
-        var a = e.target.closest && e.target.closest('a[href^="tel:"]');
-        if (a && window.gtag) {
-          window.gtag("event", "click_to_call", { link_url: a.href, page_path: location.pathname });
-        }
-      });
-    </script>
 
     <!-- GoHighLevel chat widget, required for GHL's SMS/A2P 10DLC compliance registration -->
     <script

@@ -28,18 +28,22 @@ export function wireQuoteForm(form: HTMLFormElement) {
       });
       if (!res.ok) throw new Error("Request failed");
 
-      // Meta records the conversion here. Google did not: GA4 was seeing the
-      // pageview and then nothing, so every form submission was invisible on the
-      // Google side while Meta counted it.
+      // Meta records its Lead here. Google (GA4 + Google Ads) is recorded by the shared
+      // tracker in public/horizon-tracking.js, only after the server accepted the
+      // submission (res.ok above), never on click or page load.
       //
-      // Both calls are optional. The Meta pixel loads only on the ad landing
-      // pages, and the GA4 tag is injected at the hosting layer rather than from
-      // this repo, so either can legitimately be absent and neither should throw.
+      // Both are optional: the Meta pixel loads only on the ad landing pages, and the
+      // tracker may be blocked by an ad blocker, so neither may throw.
       (window as any).fbq?.("track", "Lead");
-      (window as any).gtag?.("event", "generate_lead", {
+      const trackingParams = {
         form_location: window.location.pathname,
-        service_type: (payload as Record<string, unknown>).serviceType ?? "unspecified",
-      });
+        service_type: String((payload as Record<string, unknown>).serviceType ?? "unspecified"),
+      };
+      if ((window as any).horizonTrack?.lead) {
+        (window as any).horizonTrack.lead(trackingParams);
+      } else {
+        (window as any).gtag?.("event", "generate_lead", trackingParams);
+      }
 
       form.reset();
       statusEl.textContent = "Thanks! We'll be in touch shortly.";
