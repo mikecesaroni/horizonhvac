@@ -6,10 +6,10 @@
  *   - Static pages in /public (ac-repair, heat-pump, heating-repair, maintenance)
  *
  * All IDs live in CONFIG below. Nothing else in the repo needs editing.
- * Fill in the three AW values from Google Ads > Goals > Conversions
- * (Tag setup > "Use Google Tag Manager" is NOT needed; use "Install the tag yourself").
+ * AW_ID and the two labels are the live Google Ads values. send_to is
+ * AW_ID + "/" + label (the label is only the part after the slash).
  * While a value is still a placeholder, the matching tracking is skipped, so
- * deploying before the IDs exist is safe (nothing fires, nothing breaks).
+ * a bad or empty ID never fires and never breaks the page.
  */
 (function () {
   "use strict";
@@ -18,10 +18,10 @@
     // Existing GA4 property. Do not change.
     GA4_ID: "G-B6D1EHPWWY",
 
-    // TODO(owner/Google Ads Manager): PLACEHOLDERS. Replace with the real values.
-    AW_ID: "AW-XXXXXXXXXX", //                 Google Ads conversion ID, e.g. AW-1234567890
-    AW_LEAD_LABEL: "REPLACE_WITH_LEAD_LABEL", // label for "Submit lead form" (the part after the slash)
-    AW_CALL_LABEL: "REPLACE_WITH_CALL_LABEL", // label for "Calls from website" (clicks on the phone number)
+    // Live Google Ads conversion ID and labels (label = the part after the slash).
+    AW_ID: "AW-17699131335",
+    AW_LEAD_LABEL: "5UBFCMWmhPscEMefzfdB", // "Submit lead form" -> AW-17699131335/5UBFCMWmhPscEMefzfdB
+    AW_CALL_LABEL: "c6ZdCJDEycUdEMefzfdB", // "Calls from website" -> AW-17699131335/c6ZdCJDEycUdEMefzfdB
 
     // GA4 is currently injected by Netlify (Snippet injection), not by this repo.
     // While that is true, leave this at true so GA4 is not loaded twice (double pageviews).
