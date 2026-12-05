@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
+import { googleReviewsUrl, googleWriteReviewUrl, phoneTel } from "../data/business";
 ---
 
 <BaseLayout
@@ -13,6 +14,22 @@ import PageHero from "../components/PageHero.astro";
     <p class="text-lg text-brand-ink/70">
       Ready to get started? Request your free estimate and we'll get back to you shortly.
     </p>
+    <ul class="mx-auto mt-8 max-w-sm space-y-2 text-left text-brand-ink/80">
+      <li class="font-bold text-brand-ink">Horizon HVAC</li>
+      <li><a href={phoneTel} class="font-semibold text-brand-green hover:underline">401-425-9879</a></li>
+      <li>Serving all of Rhode Island</li>
+      <li>Open daily, 7 AM to 8 PM</li>
+      <li>
+        <a href={googleReviewsUrl} target="_blank" rel="noopener" class="font-semibold text-brand-green hover:underline">
+          Read Our Reviews on Google
+        </a>
+      </li>
+      <li>
+        <a href={googleWriteReviewUrl} target="_blank" rel="noopener" class="font-semibold text-brand-green hover:underline">
+          Leave Us a Google Review
+        </a>
+      </li>
+    </ul>
     <div class="mt-8 flex flex-wrap justify-center gap-4">
       <button
         type="button"

@@ -96,6 +96,51 @@ body {
   }
 }
 
+/* Long-form service and town copy. Matches the site's type without a typography plugin. */
+.rich-copy {
+  color: color-mix(in srgb, var(--color-brand-ink) 80%, transparent);
+  line-height: 1.7;
+}
+.rich-copy > * + * {
+  margin-top: 1rem;
+}
+.rich-copy h2 {
+  margin-top: 2.75rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--color-brand-ink);
+}
+.rich-copy h3 {
+  margin-top: 1.5rem;
+  font-weight: 700;
+  color: var(--color-brand-ink);
+}
+.rich-copy a {
+  font-weight: 600;
+  color: var(--color-brand-green);
+}
+.rich-copy a:hover {
+  text-decoration: underline;
+}
+.rich-copy ul,
+.rich-copy ol {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+}
+.rich-copy ul {
+  list-style: disc;
+}
+.rich-copy ol {
+  list-style: decimal;
+}
+.rich-copy li + li {
+  margin-top: 0.45rem;
+}
+.rich-copy strong {
+  color: var(--color-brand-ink);
+}
+
 /* Meta Ads landing page (/free-estimate, /free-estimate-email): the whole point is
    fitting the entire form in view with zero scrolling. On short viewports (older/smaller
    phones in landscape-constrained heights) there isn't room for the supporting trust copy

@@ -1,39 +1,52 @@
 // Single source of truth for the real Google Business Profile listing.
 //
-// Three distinct Google URLs, because they do three different things and sending
-// a visitor to the wrong one wastes the click:
+// Two Google URLs, because they do different things:
 //
-//   googleMapsUrl       , the canonical profile. Used for schema.org sameAs.
-//   googleReviewsUrl    , opens the reviews list directly. Use behind "read our reviews".
+//   googleReviewsUrl    , opens Horizon's Google profile. Use behind "read our reviews".
 //   googleWriteReviewUrl, opens the write-a-review dialog. Use behind "review us".
 //
-// The star rating / review count shown on the site (RatingBadges.astro, TopBar.astro,
-// index.astro) are still unconfirmed, see the site content audit.
+// The profile link is the short Maps CID form. No street address is published:
+// Horizon is a service-area business until the move to Lincoln is public.
 
-// Canonical place URL for the listing. Keep this as the schema.org sameAs value:
-// structured data should point at the profile itself, not a filtered tab view.
-export const googleMapsUrl =
-  "https://www.google.com/maps/place/Horizon+Hvac/@41.7886342,-72.1081504,220199m/data=!3m1!1e3!4m7!3m6!1s0x486fb4dc34a6b4d:0x7d63159c2c3a112f!8m2!3d41.8666705!4d-71.3928414!16s%2Fg%2F11l2p2q8px";
-
-// Deep link to the reviews list, the !9m1!1b1 segment in the data parameter is
-// what opens the reviews tab rather than the profile overview.
-//
-// Google's own share URLs append ?entry=ttu&g_ep=... tracking parameters; those
-// are deliberately stripped here. g_ep encodes a dated Maps build token that goes
-// stale, and neither parameter affects where the link lands.
-export const googleReviewsUrl =
-  "https://www.google.com/maps/place/Horizon+Hvac/@41.8665762,-71.5403135,12z/data=!4m8!3m7!1s0x486fb4dc34a6b4d:0x7d63159c2c3a112f!8m2!3d41.8666705!4d-71.3928414!9m1!1b1!16s%2Fg%2F11l2p2q8px";
+export const googleReviewsUrl = "https://www.google.com/maps?cid=9035089037936431407";
 
 // Google's short "leave a review" deep link. The /review suffix opens the
 // write-a-review dialog directly, so use this only behind a "review us" call to
-// action, never behind "read our reviews", where a customer expects to see
-// existing reviews.
-//
-// Dropping the /review suffix (https://g.page/r/CS8ROiycFWN9EAE) gives the short
-// profile link for the same listing, if a tidier profile URL is ever wanted.
+// action, never behind "read our reviews".
 export const googleWriteReviewUrl = "https://g.page/r/CS8ROiycFWN9EAE/review";
 
-// Five-star Google review count, as given by Horizon. Kept here rather than
-// hardcoded per page: the previous figure was written into the top bar, the
-// homepage and four landing pages separately, and went stale in all of them.
-export const fiveStarReviewCount = 260;
+// Confirmed by Mike on Dec 4, 2026. Keep this as a range, not a precise count,
+// so the site does not go stale or disagree with Google.
+export const googleReviewSummary = "200+ Google reviews · 4.8★";
+
+export const phoneDisplay = "401-425-9879";
+export const phoneTel = "tel:+14014259879";
+
+// Site-wide LocalBusiness / HVACBusiness block. No street address, no priceRange,
+// and no review counts (they go stale). TikTok is omitted until Mike sends a URL.
+export const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  "@id": "https://horizonhvacinc.com/#business",
+  name: "Horizon HVAC",
+  url: "https://horizonhvacinc.com/",
+  telephone: "+1-401-425-9879",
+  image: "https://horizonhvacinc.com/horizon-hvac-og.jpg",
+  description:
+    "Heating and cooling repair, installation and maintenance for homeowners across all of Rhode Island: furnaces, boilers, heat pumps, ductless mini-splits and central air.",
+  areaServed: {
+    "@type": "State",
+    name: "Rhode Island",
+  },
+  openingHours: "Mo-Su 07:00-20:00",
+  hasMap: googleReviewsUrl,
+  sameAs: [
+    googleReviewsUrl,
+    "https://www.facebook.com/113420158466539",
+    "https://www.instagram.com/horizon_hvac/",
+    "https://www.yelp.com/biz/horizon-hvac-pawtucket-2",
+    "https://www.bbb.org/us/ri/cumberland/profile/heating-and-air-conditioning/horizon-hvac-llc-0021-560192",
+    "https://www.thumbtack.com/ri/cumberland/central-air-conditioning-repair/horizon-hvac/service/520705101536469010",
+    "https://www.angi.com/companylist/us/ri/cumberland/horizon-hvac-llc-reviews-1.htm",
+  ],
+};

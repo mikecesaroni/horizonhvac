@@ -5,7 +5,7 @@
 
 [[redirects]]
   from = "/plans"
-  to = "/deals"
+  to = "/"
   status = 301
 
 # /services/maintenance was a service page with no pricing on it. Its content is
@@ -13,7 +13,12 @@
 # 301 rather than a meta-refresh so any existing links and search rankings carry over.
 [[redirects]]
   from = "/services/maintenance"
-  to = "/maintenance-plans"
+  to = "/maintenance-plans/"
+  status = 301
+
+[[redirects]]
+  from = "/services/maintenance/"
+  to = "/maintenance-plans/"
   status = 301
 
 # Specials retired. /deals and /tune-up are gone; redirect rather than 404 for
@@ -25,5 +30,17 @@
 
 [[redirects]]
   from = "/tune-up"
-  to = "/maintenance-plans"
+  to = "/maintenance-plans/"
+  status = 301
+
+[[redirects]]
+  from = "/tune-up/"
+  to = "/maintenance-plans/"
+  status = 301
+
+# An old standalone emergency.html was served at /emergency and made /emergency/
+# redirect the wrong way. The real page is the site page at /emergency/.
+[[redirects]]
+  from = "/emergency.html"
+  to = "/emergency/"
   status = 301

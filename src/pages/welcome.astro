@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { fiveStarReviewCount } from "../data/business";
+import { googleReviewSummary } from "../data/business";
 
 // Post-opt-in VSL page. Sent by GoHighLevel automation immediately after a lead
 // submits an ad form, so the visitor has ALREADY converted, there is
@@ -108,14 +108,14 @@ const steps = [
           Call {PHONE_DISPLAY}
         </a>
         <p class="mt-4 text-sm text-white/75">
-          Asking about a new system? <a href="/financing" class="font-semibold text-brand-gold underline underline-offset-4 hover:opacity-80">See financing options →</a>
+          Asking about a new system? <a href="/financing/" class="font-semibold text-brand-gold underline underline-offset-4 hover:opacity-80">See financing options →</a>
         </p>
       </div>
 
       <div class="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs sm:text-sm font-semibold text-white/80">
-        <span>★★★★★ {fiveStarReviewCount} Five-Star Reviews</span>
+        <span>{googleReviewSummary}</span>
         <span>Licensed &amp; Insured</span>
-        <span>BBB Accredited A+</span>
+        <span>BBB A+ Rating</span>
         <span>Rhode Island &amp; Massachusetts</span>
       </div>
     </div>

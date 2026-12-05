@@ -1,5 +1,6 @@
 ---
 title: "AC Blowing Warm Air and the Outside Unit Is Humming but Not Spinning"
+seoTitle: "AC Humming but Not Spinning? What It Means | Horizon HVAC"
 description: "The hum with no spin is a specific, recognizable failure. Here's what it usually means, the one thing to do immediately, and when it's safe to try the stick test."
 pubDate: 2026-08-28
 faqs:

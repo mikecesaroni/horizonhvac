@@ -23,11 +23,11 @@ const articleSchema = {
   datePublished: post.data.pubDate.toISOString(),
   author: { "@type": "Organization", name: "Horizon HVAC" },
   publisher: { "@id": "https://horizonhvacinc.com/#business" },
-  mainEntityOfPage: new URL(`/blog/${post.id}`, Astro.site).toString(),
+  mainEntityOfPage: new URL(`/blog/${post.id}/`, Astro.site).toString(),
 };
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
+<BaseLayout title={post.data.title} fullTitle={post.data.seoTitle} description={post.data.description}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleSchema)} />
 
   <PageHero
@@ -35,8 +35,8 @@ const articleSchema = {
     title={post.data.title}
     breadcrumbs={[
       { label: "Home", href: "/" },
-      { label: "Blog", href: "/blog" },
-      { label: post.data.title, href: `/blog/${post.id}` },
+      { label: "Blog", href: "/blog/" },
+      { label: post.data.title, href: `/blog/${post.id}/` },
     ]}
   />
   <article class="mx-auto max-w-3xl px-4 py-16 prose">

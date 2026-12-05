@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { fiveStarReviewCount } from "../data/business";
+import { googleReviewSummary } from "../data/business";
 ---
 
 <BaseLayout
@@ -24,9 +24,9 @@ import { fiveStarReviewCount } from "../data/business";
           Same-day service, upfront pricing, and a 100% satisfaction guarantee. Proudly serving all of Rhode Island &amp; Massachusetts.
         </p>
         <div class="mt-2 sm:mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs sm:text-sm font-semibold text-white/90 lg:justify-start">
-          <span>★★★★★ {fiveStarReviewCount} Five-Star Reviews</span>
+          <span>{googleReviewSummary}</span>
           <span>Licensed &amp; Insured RI</span>
-          <span>BBB Accredited A+</span>
+          <span>BBB A+ Rating</span>
           <span>25+ Yrs Experience</span>
         </div>
       </div>

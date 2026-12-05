@@ -4,68 +4,141 @@ import PageHero from "../../components/PageHero.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import { services } from "../../data/services";
 import { serviceAreas } from "../../data/serviceAreas";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const articles = await getCollection("servicePages");
+  const byId = new Map(articles.map((article) => [article.id, article]));
   return services.map((service) => ({
     params: { slug: service.slug },
-    props: { service },
+    props: { service, article: byId.get(service.slug) ?? null },
   }));
 }
 
-const { service } = Astro.props;
+interface Props {
+  service: (typeof services)[number];
+  article: CollectionEntry<"servicePages"> | null;
+}
 
-// Rotate which handful of towns each service page links to, so the 39 town pages
-// get spread across internal links instead of every service page linking the same five.
+const { service, article } = Astro.props;
+const rendered = article ? await render(article) : null;
+const Content = rendered?.Content;
+
 const offset = services.findIndex((s) => s.slug === service.slug) * 7;
 const linkedAreas = Array.from({ length: 6 }, (_, i) => serviceAreas[(offset + i) % serviceAreas.length]);
+
+const relatedBySlug: Record<string, { href: string; label: string }[]> = {
+  "heating-repair": [
+    { href: "/services/boiler-repair-replacement/", label: "Boiler repair & replacement" },
+    { href: "/services/furnace-replacement/", label: "Furnace replacement" },
+    { href: "/services/oil-to-gas-conversion/", label: "Oil to gas conversion" },
+  ],
+  installation: [
+    { href: "/services/furnace-replacement/", label: "Furnace replacement" },
+    { href: "/services/ac-installation/", label: "AC installation" },
+    { href: "/services/heat-pump-installation/", label: "Heat pump installation" },
+    { href: "/services/boiler-repair-replacement/", label: "Boiler replacement" },
+  ],
+  "ductless-mini-splits": [
+    { href: "/services/heat-pump-installation/", label: "Heat pump installation" },
+    { href: "/services/ac-installation/", label: "AC installation" },
+  ],
+  "ac-repair": [
+    { href: "/services/ac-installation/", label: "AC installation" },
+    { href: "/services/heat-pump-installation/", label: "Heat pump installation" },
+  ],
+  "emergency-service": [
+    { href: "/services/boiler-repair-replacement/", label: "Boiler repair & replacement" },
+    { href: "/services/furnace-replacement/", label: "Furnace replacement" },
+  ],
+};
+
+const related = article ? [] : (relatedBySlug[service.slug] ?? []);
+const faqs = article?.data.faqs ?? service.faqs;
+const h1 = article?.data.h1 ?? service.name;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: h1,
+  serviceType: article?.data.serviceType ?? service.name,
+  provider: { "@id": "https://horizonhvacinc.com/#business" },
+  areaServed: { "@type": "State", name: "Rhode Island" },
+  url: new URL(`/services/${service.slug}/`, Astro.site).toString(),
+};
 ---
 
-<BaseLayout title={service.name} fullTitle={service.metaTitle} description={service.metaDescription}>
+<BaseLayout
+  title={service.name}
+  fullTitle={article?.data.metaTitle ?? service.metaTitle}
+  description={article?.data.description ?? service.metaDescription}
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(serviceSchema)} />
   <PageHero
     eyebrow="Services"
-    title={service.name}
+    title={h1}
     description={service.description}
     breadcrumbs={[
       { label: "Home", href: "/" },
-      { label: "Services", href: "/services" },
-      { label: service.name, href: `/services/${service.slug}` },
+      { label: "Services", href: "/services/" },
+      { label: service.name, href: `/services/${service.slug}/` },
     ]}
   />
 
   <section class="mx-auto max-w-4xl px-4 py-16">
-    <h2 class="text-2xl font-extrabold text-brand-ink">Signs You Need {service.name}</h2>
-    <ul class="mt-6 grid gap-3 sm:grid-cols-2">
-      {service.signs.map((sign) => (
-        <li class="flex gap-3 rounded-lg border border-brand-green/10 p-4 text-brand-ink/80">
-          <span class="text-brand-green font-bold">✓</span>
-          <span>{sign}</span>
-        </li>
-      ))}
-    </ul>
+    {Content ? (
+      <div class="rich-copy">
+        <Content />
+      </div>
+    ) : (
+      <>
+        <h2 class="text-2xl font-extrabold text-brand-ink">Signs You Need {service.name}</h2>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+          {service.signs.map((sign) => (
+            <li class="flex gap-3 rounded-lg border border-brand-green/10 p-4 text-brand-ink/80">
+              <span class="text-brand-green font-bold">✓</span>
+              <span>{sign}</span>
+            </li>
+          ))}
+        </ul>
 
-    <h2 class="mt-14 text-2xl font-extrabold text-brand-ink">What Horizon HVAC Does</h2>
-    <ul class="mt-6 space-y-3">
-      {service.whatWeDo.map((item) => (
-        <li class="flex gap-3 text-brand-ink/80">
-          <span class="text-brand-gold font-bold">•</span>
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
+        <h2 class="mt-14 text-2xl font-extrabold text-brand-ink">What Horizon HVAC Does</h2>
+        <ul class="mt-6 space-y-3">
+          {service.whatWeDo.map((item) => (
+            <li class="flex gap-3 text-brand-ink/80">
+              <span class="text-brand-gold font-bold">•</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    {related.length > 0 && (
+      <p class="mt-14 text-brand-ink/80">
+        Related:{" "}
+        {related.map((item, i) => (
+          <>
+            {i > 0 && " · "}
+            <a href={item.href} class="font-semibold text-brand-green hover:underline">{item.label}</a>
+          </>
+        ))}
+      </p>
+    )}
 
     <div class="mt-14 rounded-2xl bg-brand-green/5 p-8 text-center">
-      <p class="text-lg font-bold text-brand-ink">Licensed &amp; Insured RI · BBB Accredited A+ · 25+ Yrs Experience</p>
+      <p class="text-lg font-bold text-brand-ink">Licensed &amp; Insured RI · BBB A+ Rating · 25+ Yrs Experience</p>
       <button
         type="button"
         data-open-quote-form
         class="mt-6 inline-block rounded-full bg-brand-green px-8 py-3 font-bold text-white shadow-lg hover:opacity-90"
       >
-        Book {service.name}: Free Estimate
+        {article ? "Request an Estimate" : `Book ${service.name}: Free Estimate`}
       </button>
     </div>
   </section>
 
-  <FaqSection faqs={service.faqs} title={`${service.name}: Frequently Asked Questions`} />
+  {faqs.length > 0 && <FaqSection faqs={faqs} title={`${service.name}: Frequently Asked Questions`} />}
 
   <section class="bg-white pb-16">
     <div class="mx-auto max-w-4xl px-4 text-center">
@@ -74,14 +147,14 @@ const linkedAreas = Array.from({ length: 6 }, (_, i) => serviceAreas[(offset + i
       <div class="mt-5 flex flex-wrap justify-center gap-2">
         {linkedAreas.map((area) => (
           <a
-            href={`/service-areas/${area.slug}`}
+            href={`/service-areas/${area.slug}/`}
             class="rounded-full border border-brand-green/20 px-4 py-1.5 text-sm font-semibold text-brand-green hover:bg-brand-green hover:text-white transition-colors"
           >
             {area.name}
           </a>
         ))}
       </div>
-      <a href="/service-areas" class="mt-4 inline-block text-sm font-semibold text-brand-green hover:underline">
+      <a href="/service-areas/" class="mt-4 inline-block text-sm font-semibold text-brand-green hover:underline">
         View all service areas →
       </a>
     </div>

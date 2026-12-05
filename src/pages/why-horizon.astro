@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { googleReviewsUrl, fiveStarReviewCount } from "../data/business";
+import { googleReviewsUrl } from "../data/business";
 import { reviews } from "../data/reviews";
 
 // Sent the day after a quote goes out, as social proof while the customer is
@@ -120,7 +120,7 @@ const reassurances = [
             </li>
           </ul>
           <a
-            href="/maintenance-plans"
+            href="/maintenance-plans/"
             class="mt-5 inline-block text-sm font-semibold text-brand-gold underline underline-offset-4 hover:opacity-80"
           >
             See what the plan covers
@@ -137,8 +137,8 @@ const reassurances = [
                 </svg>
               ))}
             </div>
-            <p class="mt-3 text-3xl sm:text-4xl font-extrabold leading-none">{fiveStarReviewCount}</p>
-            <p class="mt-1 text-xs font-bold uppercase tracking-widest text-brand-gold">Five-star reviews</p>
+            <p class="mt-3 text-3xl sm:text-4xl font-extrabold leading-none">4.8★</p>
+            <p class="mt-1 text-xs font-bold uppercase tracking-widest text-brand-gold">200+ Google reviews</p>
           </div>
 
           <div class="mt-5 space-y-3">
@@ -240,13 +240,13 @@ const reassurances = [
           Call {PHONE_DISPLAY}
         </a>
         <p class="mt-4 text-sm text-white/75">
-          Thinking about payments? <a href="/financing" class="font-semibold text-brand-gold underline underline-offset-4 hover:opacity-80">See financing options</a>
+          Thinking about payments? <a href="/financing/" class="font-semibold text-brand-gold underline underline-offset-4 hover:opacity-80">See financing options</a>
         </p>
       </div>
 
       <div class="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs sm:text-sm font-semibold text-white/80">
         <span>Licensed &amp; Insured</span>
-        <span>BBB Accredited A+</span>
+        <span>BBB A+ Rating</span>
         <span>Rhode Island &amp; Massachusetts</span>
       </div>
     </div>

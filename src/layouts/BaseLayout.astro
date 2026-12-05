@@ -4,7 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import HorizonDivider from "../components/HorizonDivider.astro";
 import QuoteFormModal from "../components/QuoteFormModal.astro";
-import { googleMapsUrl } from "../data/business";
+import { businessSchema } from "../data/business";
 import logo from "../assets/brand/logo.png";
 import "../styles/global.css";
 
@@ -26,35 +26,15 @@ const {
   description = "Rhode Island's trusted heating & cooling experts. HVAC repair, installation, and maintenance serving every RI city and town.",
   transparentHeader = true,
   fullTitle,
-  ogImage = "/Untitled-design-8.png",
+  ogImage = "/horizon-hvac-og.jpg",
   noindex = false,
   minimal = false,
 } = Astro.props;
 
 const pageTitle = fullTitle ?? `${title} | Horizon HVAC`;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(canonicalPath, Astro.site);
 const ogImageURL = new URL(ogImage, Astro.site);
-
-const businessSchema = {
-  "@context": "https://schema.org",
-  "@type": "HVACBusiness",
-  "@id": "https://horizonhvacinc.com/#business",
-  name: "Horizon HVAC",
-  image: ogImageURL.toString(),
-  url: "https://horizonhvacinc.com",
-  telephone: "+1-401-425-9879",
-  priceRange: "$$",
-  areaServed: {
-    "@type": "State",
-    name: "Rhode Island",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressRegion: "RI",
-    addressCountry: "US",
-  },
-  sameAs: [googleMapsUrl],
-};
 ---
 
 <!doctype html>
@@ -91,7 +71,7 @@ const businessSchema = {
     {minimal ? (
       <header class="shrink-0 bg-brand-green py-1.5 sm:py-2">
         <div class="mx-auto flex max-w-4xl items-center justify-between px-4">
-          <Image src={logo} alt="Horizon HVAC" class="h-9 w-auto sm:h-12" />
+          <Image src={logo} alt="Horizon HVAC" width={400} height={267} loading="eager" class="h-9 w-auto sm:h-12" />
           <a
             href="tel:14014259879"
             class="rounded-full bg-brand-gold px-3.5 py-1.5 text-xs font-bold text-brand-ink shadow-lg hover:opacity-90 sm:px-5 sm:py-2 sm:text-sm"
@@ -117,6 +97,17 @@ const businessSchema = {
       </>
     )}
     <QuoteFormModal />
+
+    <!-- GA4 (G-B6D1EHPWWY) is injected by Netlify, not this repo. Record phone taps when it is present.
+         The quote form already sends generate_lead from quoteForm.ts. -->
+    <script is:inline>
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+        if (a && window.gtag) {
+          window.gtag("event", "click_to_call", { link_url: a.href, page_path: location.pathname });
+        }
+      });
+    </script>
 
     <!-- GoHighLevel chat widget, required for GHL's SMS/A2P 10DLC compliance registration -->
     <script
