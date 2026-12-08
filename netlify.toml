@@ -44,3 +44,15 @@
   from = "/emergency.html"
   to = "/emergency/"
   status = 301
+
+# Google still lists /bristol-heat-pump-installation/, which no longer exists.
+# Send it to the live heat pump installation page.
+[[redirects]]
+  from = "/bristol-heat-pump-installation"
+  to = "/services/heat-pump-installation/"
+  status = 301
+
+[[redirects]]
+  from = "/bristol-heat-pump-installation/"
+  to = "/services/heat-pump-installation/"
+  status = 301
