@@ -9,7 +9,9 @@ faqs:
   - q: Will a heat pump replace my furnace or boiler?
     a: Sometimes fully, sometimes partly. Some homes use a heat pump for most of the year and keep the old system for the coldest nights. We'll talk through your options on site.
   - q: How do I get a Clean Heat RI rebate?
-    a: Rebates are run by the Clean Heat RI program, not by us. Check cleanheatri.com for who qualifies and how to apply. We don't quote rebate amounts.
+    a: >-
+      Clean Heat RI's expanded program is expected to launch Dec 21, 2026. Clean Heat RI decides who qualifies.
+      If you qualify, the published amounts are: low income (household income below 80% of area median income, pre-approval required) is 100% of the heat pump system and install cost, up to $16,000; moderate income (below 150% of area median income) is 60% up to $16,000 for installs on or after Dec 21, 2026. Heat pump water heaters are $2,500 per unit. The lifetime cap is $18,500 per address. Incentives apply only to the eligible heat pump portion of the job. Some moderate-income Aquidneck Island gas customers and Narragansett tribal members are listed at 100% up to $16,000. See https://cleanheatri.com/expanded-program-incentives/ and https://cleanheatri.com/expanded-program-eligibility/.
   - q: How many indoor units do I need?
     a: That depends on the layout, not just square footage. One well-placed unit can serve an open space, but closed-off rooms may need their own.
   - q: How long does installation take?
@@ -43,7 +45,18 @@ A heat pump heats your home in winter and cools it in summer using one system. M
 
 ## Clean Heat RI
 
-Rhode Island's Clean Heat program offers incentives for high-efficiency heat pumps. Rules, eligibility and incentive levels change, and the program decides who qualifies. We don't quote rebate amounts. Check [cleanheatri.com](https://cleanheatri.com) for current details, or ask when we look at your house and we can point you to the public information.
+Clean Heat RI's expanded program is expected to launch Dec 21, 2026. Clean Heat RI decides who qualifies.
+
+If you qualify, the amounts published on Clean Heat RI are:
+
+- **Low income.** Household income below 80% of area median income, and pre-approval is required: 100% of the heat pump system and install cost, up to $16,000.
+- **Moderate income.** Household income below 150% of area median income: 60% of the heat pump system and install cost, up to $16,000, for installs on or after Dec 21, 2026.
+- **Heat pump water heaters.** $2,500 per unit.
+- **Lifetime cap.** $18,500 in combined Clean Heat RI rebates per address.
+
+Incentives apply only to the eligible heat pump portion of the job. Clean Heat RI also lists 100% up to $16,000 for some moderate-income Aquidneck Island gas customers and Narragansett tribal members.
+
+Read the rules on [Clean Heat RI incentives](https://cleanheatri.com/expanded-program-incentives/) and [eligibility](https://cleanheatri.com/expanded-program-eligibility/).
 
 ## Why Horizon HVAC
 

@@ -249,7 +249,7 @@ export const services: Service[] = [
       },
       {
         q: "Can I get a rebate on a mini-split in Rhode Island?",
-        a: "Qualifying heat pump installations are eligible under Clean Heat RI, and we help homeowners apply the rebate to the job. We'll tell you upfront what your specific equipment qualifies for.",
+        a: "Clean Heat RI's expanded program is expected to launch Dec 21, 2026. Clean Heat RI decides who qualifies. If you qualify, the published amounts are: low income (household income below 80% of area median income, pre-approval required) is 100% of the heat pump system and install cost, up to $16,000; moderate income (below 150% of area median income) is 60% up to $16,000 for installs on or after Dec 21, 2026. Heat pump water heaters are $2,500 per unit. The lifetime cap is $18,500 per address. Incentives apply only to the eligible heat pump portion of the job. Some moderate-income Aquidneck Island gas customers and Narragansett tribal members are listed at 100% up to $16,000. See https://cleanheatri.com/expanded-program-incentives/ and https://cleanheatri.com/expanded-program-eligibility/.",
       },
       {
         q: "Are mini-splits noisy?",
