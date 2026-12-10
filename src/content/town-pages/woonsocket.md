@@ -32,7 +32,7 @@ Older buildings in Woonsocket often have aging boilers and furnaces, and sometim
 - Furnace and boiler replacement
 - Heat pump and ductless mini-split installation
 - Oil-to-gas conversion questions
-- Maintenance plans for older systems
+- Horizon Comfort Club and tune-ups
 
 Related pages: [Boiler repair & replacement](/services/boiler-repair-replacement/), [Furnace replacement](/services/furnace-replacement/), [Heat pump installation](/services/heat-pump-installation/), [AC installation](/services/ac-installation/), [Oil to gas conversion](/services/oil-to-gas-conversion/), [heating repair](/services/heating-repair/) and [AC repair](/services/ac-repair/).
 

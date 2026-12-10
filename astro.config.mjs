@@ -4,6 +4,9 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://horizonhvacinc.com',
+  redirects: {
+    '/horizon-comfort-club': '/maintenance-plans/',
+  },
   // The live site serves the slash version of every page. Hard-coded links
   // still need the slash; this keeps generated canonicals, sitemap URLs and
   // routes on the same form, including /emergency/.

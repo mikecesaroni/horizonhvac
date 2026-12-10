@@ -32,7 +32,7 @@ Older Pawtucket homes often have a hot-water boiler, and sometimes a boiler and 
 - Furnace repair and replacement
 - Heat pump and ductless mini-split installation
 - AC installation and repair
-- Maintenance plans to catch problems before the cold hits
+- Horizon Comfort Club and tune-ups
 
 Related pages: [Boiler repair & replacement](/services/boiler-repair-replacement/), [Furnace replacement](/services/furnace-replacement/), [Heat pump installation](/services/heat-pump-installation/), [AC installation](/services/ac-installation/), [Oil to gas conversion](/services/oil-to-gas-conversion/), [heating repair](/services/heating-repair/) and [AC repair](/services/ac-repair/).
 

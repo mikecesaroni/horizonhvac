@@ -38,6 +38,17 @@
   to = "/maintenance-plans/"
   status = 301
 
+# The membership page keeps its existing URL. This name is an alias only.
+[[redirects]]
+  from = "/horizon-comfort-club"
+  to = "/maintenance-plans/"
+  status = 301
+
+[[redirects]]
+  from = "/horizon-comfort-club/"
+  to = "/maintenance-plans/"
+  status = 301
+
 # An old standalone emergency.html was served at /emergency and made /emergency/
 # redirect the wrong way. The real page is the site page at /emergency/.
 [[redirects]]
