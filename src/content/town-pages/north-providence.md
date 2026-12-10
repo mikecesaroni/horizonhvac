@@ -14,7 +14,7 @@ faqs:
     a: A ductless mini-split is a common fix, since it serves one room without extending ductwork. We size it on site.
   - q: How do I know if my furnace is on its way out?
     a: Warning signs include more frequent repairs, uneven heat, short-cycling, rust or soot, and rising bills. A technician can check it and tell you whether it's a repair or a replacement.
-  - q: Do you offer a maintenance plan?
+  - q: Do you offer the Horizon Comfort Club?
     a: Yes. The Horizon Comfort Club is $500 a year or $41.67 a month and covers up to 4 systems in your home.
 ---
 

@@ -33,7 +33,7 @@ export const navItems: NavItem[] = [
     href: "/service-areas/",
     children: [{ label: "All Service Areas", href: "/service-areas/" }],
   },
-  { label: "Horizon Comfort Club", href: "/maintenance-plans/" },
+  { label: "Horizon Comfort Club", href: "/horizon-comfort-club/" },
   { label: "Blogs", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
   { label: "Emergency Service", href: "/emergency/" },

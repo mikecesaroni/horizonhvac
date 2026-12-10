@@ -6,8 +6,7 @@ import FaqSection from "../components/FaqSection.astro";
 import { horizonComfortClub } from "../data/plans";
 import { phoneDisplay, phoneTel } from "../data/business";
 
-// One membership, still served at /maintenance-plans/. /horizon-comfort-club/
-// redirects here so older links and the new name both resolve.
+// Canonical page for the Horizon Comfort Club. /maintenance-plans/ redirects here.
 
 const metaTitle = "Horizon Comfort Club | Horizon HVAC";
 const metaDescription =
@@ -34,7 +33,7 @@ const faqs = [
   },
   {
     q: "When are the tune-ups?",
-    a: "The plan includes annual HVAC maintenance tune-ups in spring and fall. Seasonal maintenance reminders are sent by email and SMS.",
+    a: "The Horizon Comfort Club includes annual HVAC maintenance tune-ups in spring and fall. Seasonal maintenance reminders are sent by email and SMS.",
   },
   {
     q: "Who supplies the air filters?",
@@ -61,7 +60,7 @@ const faqs = [
 const planSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  serviceType: "HVAC maintenance plan",
+  serviceType: "Horizon Comfort Club",
   name: horizonComfortClub.name,
   description: metaDescription,
   provider: { "@id": "https://horizonhvacinc.com/#business" },
@@ -73,7 +72,7 @@ const planSchema = {
       price: horizonComfortClub.annualAmount,
       priceCurrency: "USD",
       description: `${horizonComfortClub.coverage}. ${included}`,
-      url: "https://horizonhvacinc.com/maintenance-plans/",
+      url: "https://horizonhvacinc.com/horizon-comfort-club/",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         price: horizonComfortClub.annualAmount,
@@ -87,7 +86,7 @@ const planSchema = {
       price: horizonComfortClub.monthlyAmount,
       priceCurrency: "USD",
       description: `${horizonComfortClub.coverage}. ${included}`,
-      url: "https://horizonhvacinc.com/maintenance-plans/",
+      url: "https://horizonhvacinc.com/horizon-comfort-club/",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         price: horizonComfortClub.monthlyAmount,
@@ -108,7 +107,7 @@ const planSchema = {
     description="Spring and fall tune-ups, VIP priority scheduling, and 15% off repairs, for up to 4 systems."
     breadcrumbs={[
       { label: "Home", href: "/" },
-      { label: "Horizon Comfort Club", href: "/maintenance-plans/" },
+      { label: "Horizon Comfort Club", href: "/horizon-comfort-club/" },
     ]}
   />
 

@@ -5,20 +5,20 @@
 
 [[redirects]]
   from = "/plans"
-  to = "/"
+  to = "/horizon-comfort-club/"
   status = 301
 
 # /services/maintenance was a service page with no pricing on it. Its content is
-# now consolidated into /maintenance-plans, which is reachable from the top menu.
+# now the Horizon Comfort Club page.
 # 301 rather than a meta-refresh so any existing links and search rankings carry over.
 [[redirects]]
   from = "/services/maintenance"
-  to = "/maintenance-plans/"
+  to = "/horizon-comfort-club/"
   status = 301
 
 [[redirects]]
   from = "/services/maintenance/"
-  to = "/maintenance-plans/"
+  to = "/horizon-comfort-club/"
   status = 301
 
 # Specials retired. /deals and /tune-up are gone; redirect rather than 404 for
@@ -30,24 +30,27 @@
 
 [[redirects]]
   from = "/tune-up"
-  to = "/maintenance-plans/"
+  to = "/horizon-comfort-club/"
   status = 301
 
 [[redirects]]
   from = "/tune-up/"
-  to = "/maintenance-plans/"
+  to = "/horizon-comfort-club/"
   status = 301
 
-# The membership page keeps its existing URL. This name is an alias only.
+# Old membership URL. The page now lives at /horizon-comfort-club/.
+# force so the 301 wins over the static redirect file Astro also emits.
 [[redirects]]
-  from = "/horizon-comfort-club"
-  to = "/maintenance-plans/"
+  from = "/maintenance-plans"
+  to = "/horizon-comfort-club/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/horizon-comfort-club/"
-  to = "/maintenance-plans/"
+  from = "/maintenance-plans/"
+  to = "/horizon-comfort-club/"
   status = 301
+  force = true
 
 # An old standalone emergency.html was served at /emergency and made /emergency/
 # redirect the wrong way. The real page is the site page at /emergency/.
