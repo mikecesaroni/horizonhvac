@@ -14,8 +14,8 @@ faqs:
     a: A ductless mini-split is a common fix, since it serves one room without extending ductwork. We size it on site.
   - q: How do I know if my furnace is on its way out?
     a: Warning signs include more frequent repairs, uneven heat, short-cycling, rust or soot, and rising bills. A technician can check it and tell you whether it's a repair or a replacement.
-  - q: Do you offer maintenance plans?
-    a: Yes. See our maintenance plans page for current options.
+  - q: Do you offer the Horizon Comfort Club?
+    a: Yes. The Horizon Comfort Club is $500 a year or $41.67 a month and covers up to 4 systems in your home.
 ---
 
 North Providence is a densely settled town of neighborhoods like Centredale, Marieville, Fruit Hill and Lymansville. Most homes are capes, ranches, and two-families on smaller lots, and many have been renovated or added onto over the years.
@@ -32,7 +32,7 @@ With compact lots and many older homes, boilers and furnaces are common here, an
 - Furnace and boiler replacement
 - Ductless mini-splits for additions and attic rooms
 - AC installation and repair
-- Maintenance plans and tune-ups
+- Horizon Comfort Club and tune-ups
 
 Related pages: [Boiler repair & replacement](/services/boiler-repair-replacement/), [Furnace replacement](/services/furnace-replacement/), [Heat pump installation](/services/heat-pump-installation/), [AC installation](/services/ac-installation/), [Oil to gas conversion](/services/oil-to-gas-conversion/), [heating repair](/services/heating-repair/) and [AC repair](/services/ac-repair/).
 

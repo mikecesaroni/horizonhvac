@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import MembershipPlans from "../components/MembershipPlans.astro";
+import FaqSection from "../components/FaqSection.astro";
+import { horizonComfortClub } from "../data/plans";
+import { phoneDisplay, phoneTel } from "../data/business";
+
+// Canonical page for the Horizon Comfort Club. /maintenance-plans/ redirects here.
+
+const metaTitle = "Horizon Comfort Club | Horizon HVAC";
+const metaDescription =
+  "Horizon Comfort Club is $41.67 a month or $500 a year and covers up to 4 systems in your home. Spring and fall tune-ups, VIP priority scheduling, and 15% off repair labor and parts.";
+
+const included = horizonComfortClub.benefits.join("; ");
+
+const faqs = [
+  {
+    q: "What's included in the Horizon Comfort Club?",
+    a: `The Horizon Comfort Club includes: ${included}. ${horizonComfortClub.coverage}.`,
+  },
+  {
+    q: "How much does the Horizon Comfort Club cost?",
+    a: `The Horizon Comfort Club is ${horizonComfortClub.annualPrice} a year or ${horizonComfortClub.monthlyPrice} a month. ${horizonComfortClub.coverage}.`,
+  },
+  {
+    q: "How many systems does the Horizon Comfort Club cover?",
+    a: `${horizonComfortClub.coverage}.`,
+  },
+  {
+    q: "Do I pay for a diagnostic or service call?",
+    a: "The first diagnostic or service call is free per membership year, on the covered system. Additional diagnostic or service calls are $139 each.",
+  },
+  {
+    q: "When are the tune-ups?",
+    a: "The Horizon Comfort Club includes annual HVAC maintenance tune-ups in spring and fall. Seasonal maintenance reminders are sent by email and SMS.",
+  },
+  {
+    q: "Who supplies the air filters?",
+    a: "Filter replacement labor is included during tune-ups. The customer supplies the filters.",
+  },
+  {
+    q: "Is A/C coil cleaning included?",
+    a: "The plan includes one (1) chemical A/C coil cleaning per year, if needed.",
+  },
+  {
+    q: "Is there a credit toward new equipment?",
+    a: "Yes. The Horizon Comfort Club includes a $500 credit toward future equipment replacement.",
+  },
+  {
+    q: "Can the membership transfer if I sell my home?",
+    a: "Yes. Membership is transferable to a new homeowner.",
+  },
+  {
+    q: "Is there a discount on repairs?",
+    a: "Members receive a 15% discount on repair labor and parts.",
+  },
+];
+
+const planSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Horizon Comfort Club",
+  name: horizonComfortClub.name,
+  description: metaDescription,
+  provider: { "@id": "https://horizonhvacinc.com/#business" },
+  areaServed: { "@type": "State", name: "Rhode Island" },
+  offers: [
+    {
+      "@type": "Offer",
+      name: `${horizonComfortClub.name} annual`,
+      price: horizonComfortClub.annualAmount,
+      priceCurrency: "USD",
+      description: `${horizonComfortClub.coverage}. ${included}`,
+      url: "https://horizonhvacinc.com/horizon-comfort-club/",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: horizonComfortClub.annualAmount,
+        priceCurrency: "USD",
+        unitText: "year",
+      },
+    },
+    {
+      "@type": "Offer",
+      name: `${horizonComfortClub.name} monthly`,
+      price: horizonComfortClub.monthlyAmount,
+      priceCurrency: "USD",
+      description: `${horizonComfortClub.coverage}. ${included}`,
+      url: "https://horizonhvacinc.com/horizon-comfort-club/",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: horizonComfortClub.monthlyAmount,
+        priceCurrency: "USD",
+        unitText: "month",
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout title="Horizon Comfort Club" fullTitle={metaTitle} description={metaDescription}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(planSchema)} />
+
+  <PageHero
+    eyebrow="Membership"
+    title="Horizon Comfort Club"
+    description="Spring and fall tune-ups, VIP priority scheduling, and 15% off repairs, for up to 4 systems."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Horizon Comfort Club", href: "/horizon-comfort-club/" },
+    ]}
+  />
+
+  <MembershipPlans />
+
+  <section class="bg-white pb-16">
+    <div class="mx-auto max-w-4xl px-4">
+      <div class="rounded-2xl bg-brand-green/5 p-8 text-center">
+        <h2 class="text-xl font-bold text-brand-ink">Join the Horizon Comfort Club</h2>
+        <p class="mt-2 text-brand-ink/75">
+          {horizonComfortClub.annualPrice} a year or {horizonComfortClub.monthlyPrice} a month. {horizonComfortClub.coverage}.
+        </p>
+        <div class="mt-5 flex flex-wrap justify-center gap-4">
+          <a
+            href="/contact/"
+            class="rounded-full bg-brand-green px-8 py-3 font-bold text-white shadow-lg hover:opacity-90"
+          >
+            Request Your Free Estimate
+          </a>
+          <a
+            href={phoneTel}
+            class="rounded-full bg-brand-gold px-8 py-3 font-bold text-brand-ink shadow-lg hover:opacity-90"
+          >
+            Call {phoneDisplay}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection faqs={faqs} title="Horizon Comfort Club: Frequently Asked Questions" />
+</BaseLayout>
