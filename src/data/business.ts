@@ -48,5 +48,6 @@ export const businessSchema = {
     "https://www.bbb.org/us/ri/cumberland/profile/heating-and-air-conditioning/horizon-hvac-llc-0021-560192",
     "https://www.thumbtack.com/ri/cumberland/central-air-conditioning-repair/horizon-hvac/service/520705101536469010",
     "https://www.angi.com/companylist/us/ri/cumberland/horizon-hvac-llc-reviews-1.htm",
+    "https://nextdoor.com/pages/horizon-hvac-cumberland-ri/",
   ],
 };
