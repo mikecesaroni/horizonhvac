@@ -9,7 +9,7 @@ export const horizonComfortClub = {
   /** Monthly billing of the same membership. Not a discount. */
   monthlyPrice: "$41.67",
   monthlyAmount: "41.67",
-  coverage: "Covers up to 4 systems in the home",
+  coverage: "Covers up to 4 systems in your home",
   benefits: [
     "Annual HVAC maintenance tune-ups, spring and fall",
     "15% discount on repair labor and parts",

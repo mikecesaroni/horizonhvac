@@ -15,7 +15,7 @@ faqs:
   - q: How do I know if my furnace is on its way out?
     a: Warning signs include more frequent repairs, uneven heat, short-cycling, rust or soot, and rising bills. A technician can check it and tell you whether it's a repair or a replacement.
   - q: Do you offer a maintenance plan?
-    a: Yes. The Horizon Comfort Club is $500 a year or $41.67 a month and covers up to 4 systems in the home.
+    a: Yes. The Horizon Comfort Club is $500 a year or $41.67 a month and covers up to 4 systems in your home.
 ---
 
 North Providence is a densely settled town of neighborhoods like Centredale, Marieville, Fruit Hill and Lymansville. Most homes are capes, ranches, and two-families on smaller lots, and many have been renovated or added onto over the years.
