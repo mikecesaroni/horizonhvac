@@ -123,4 +123,14 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireStaticForms);
   else wireStaticForms();
+
+  // Google Ads website-call (call from website). Once per page load, after the
+  // AW base tag above. Does not add another base tag or the lead snippet, and
+  // does not replace the tel-tap conversion (AW_CALL_LABEL).
+  if (awOk && !window.__hzWebsiteCall) {
+    window.__hzWebsiteCall = true;
+    window.gtag("config", "AW-17699131335/qmmqCLWWtModEMefzfdB", {
+      phone_conversion_number: "(401) 425-9879",
+    });
+  }
 })();

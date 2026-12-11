@@ -66,7 +66,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
 
     <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
     <!-- Shared Google tag + conversion tracking. IDs live in public/horizon-tracking.js -->
-    <script is:inline src="/horizon-tracking.js?v=1"></script>
+    <script is:inline src="/horizon-tracking.js?v=2"></script>
     <slot name="head" />
   </head>
   <body class:list={["bg-white text-brand-ink", minimal && "flex min-h-screen flex-col"]}>
