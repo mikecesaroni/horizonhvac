@@ -20,5 +20,6 @@ export const navItems: NavItem[] = [
   },
   { label: "Plans", href: "/plans" },
   { label: "Blogs", href: "/blog" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
