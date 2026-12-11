@@ -3,6 +3,42 @@
   publish = "dist"
   functions = "netlify/functions"
 
+# Old domain → horizoncomfort.com. First, so they win over the path rules
+# below: horizonhvacinc.com/plans?x=1 must land on horizoncomfort.com/plans?x=1,
+# not be rewritten on the old host. force (301!) is required because the alias
+# currently serves those files with 200. A 301 with no query map forwards the
+# original query string.
+#
+# /.netlify/functions/* is not a rule of its own. Netlify rejects any redirect
+# whose path starts with /.netlify, and that namespace is not matched by these
+# splats, so POST /.netlify/functions/submit-quote still reaches the function
+# instead of being turned into a GET. The quote form posts to that relative
+# path. The static landing-page forms post to the GoHighLevel webhook.
+
+[[redirects]]
+  from = "https://horizonhvacinc.com/*"
+  to = "https://horizoncomfort.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.horizonhvacinc.com/*"
+  to = "https://horizoncomfort.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://horizonhvacinc.com/*"
+  to = "https://horizoncomfort.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.horizonhvacinc.com/*"
+  to = "https://horizoncomfort.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/plans"
   to = "/horizon-comfort-club/"
