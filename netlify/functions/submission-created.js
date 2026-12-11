@@ -2,8 +2,8 @@ import { forwardToGhl, handleFormSubmission } from "../lib/application.js";
 
 // Netlify invokes this after a Forms submission is stored.
 // Job applications are copied to the same GoHighLevel webhook as quote requests.
-// The applicant email is configured in the Netlify UI:
-// Forms → Submission notifications → email to mike@horizonhvacinc.com.
+// The email notification is configured in the Netlify UI:
+// Forms → Submission notifications → email to mike@horizoncomfort.com.
 export default async (req) => {
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "Method not allowed" }), {
