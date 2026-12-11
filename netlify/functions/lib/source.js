@@ -6,6 +6,7 @@ export function getSourceLabel(pageUrl) {
     if (path === "/free-estimate-email") return "Email Landing Page";
     if (path === "/free-estimate") return "Meta Landing Page";
     if (path === "/black-friday") return "Black Friday Landing Page";
+    if (path === "/careers") return "Job Application";
     return "Website";
   } catch {
     return "Website";

@@ -1,0 +1,189 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { phoneDisplay, phoneTel } from "../data/business";
+import { openRoles } from "../data/careers.js";
+
+const inputClass =
+  "mt-1 w-full rounded-md border-2 border-brand-green/20 bg-white px-4 py-3 text-base text-brand-ink placeholder:text-brand-ink/40 focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-gold/70";
+const labelClass = "block text-sm font-semibold text-brand-ink";
+---
+
+<BaseLayout
+  title="Careers"
+  fullTitle="Careers at Horizon HVAC | Rhode Island"
+  description="Horizon HVAC is hiring in Rhode Island. Apply for HVAC service technician, installer, comfort advisor, apprentice, or office roles."
+>
+  <PageHero
+    eyebrow="Careers"
+    title="We're hiring"
+    description="Join the Horizon HVAC team in Rhode Island."
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers/" }]}
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:py-16">
+    <div class="grid gap-10 lg:grid-cols-5 lg:items-start lg:gap-12">
+      <div class="lg:col-span-2">
+        <p class="text-base leading-relaxed text-brand-ink/80 sm:text-lg">
+          We're hiring. Horizon HVAC is looking for people to join the team in Rhode Island. Choose a role and send a short application. We'll follow up by phone or email.
+        </p>
+        <p class="mt-4 text-brand-ink/80">
+          Prefer to talk first? Call{" "}
+          <a href={phoneTel} class="font-semibold text-brand-green hover:text-brand-gold">{phoneDisplay}</a>.
+        </p>
+
+        <h2 class="mt-8 text-xl font-bold text-brand-ink">Open roles</h2>
+        <ul class="mt-4 space-y-3">
+          {openRoles.map((role) => (
+            <li class="rounded-xl border border-brand-green/10 p-4">
+              <p class="font-semibold text-brand-ink">{role.title}</p>
+              <p class="mt-1 text-sm text-brand-ink/70">{role.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <div
+          id="application-success"
+          tabindex="-1"
+          role="status"
+          class="hidden rounded-3xl border border-brand-green/20 bg-brand-green/5 p-6 text-center shadow-sm sm:p-8"
+        >
+          <h2 class="text-2xl font-extrabold text-brand-green">Application received</h2>
+          <p class="mt-3 text-brand-ink/80">Thanks! We received your application and will be in touch.</p>
+          <p class="mt-4 text-sm text-brand-ink/70">
+            Need to reach us sooner? Call{" "}
+            <a href={phoneTel} class="font-semibold text-brand-green hover:text-brand-gold">{phoneDisplay}</a>.
+          </p>
+        </div>
+
+        <form
+          id="job-application-form"
+          name="job-application"
+          method="POST"
+          action="/"
+          enctype="multipart/form-data"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="relative rounded-3xl border border-brand-green/15 bg-white p-5 shadow-sm sm:p-8"
+        >
+          <input type="hidden" name="form-name" value="job-application" />
+          <input type="hidden" name="pageUrl" value="" />
+          <h2 class="text-2xl font-extrabold text-brand-ink">Job application</h2>
+          <p class="mt-2 text-sm text-brand-ink/70">Fields marked with * are required.</p>
+
+          <div class="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
+            <label>
+              Don’t fill this out
+              <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="mt-6 flex flex-col gap-4">
+            <div class="flex flex-col gap-4 sm:flex-row">
+              <label class="block sm:flex-1">
+                <span class={labelClass}>Full name <span aria-hidden="true">*</span></span>
+                <input class={inputClass} type="text" name="fullName" autocomplete="name" required maxlength="100" />
+              </label>
+              <label class="block sm:flex-1">
+                <span class={labelClass}>Phone <span aria-hidden="true">*</span></span>
+                <input class={inputClass} type="tel" name="phone" autocomplete="tel" inputmode="tel" required maxlength="30" />
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-4 sm:flex-row">
+              <label class="block sm:flex-1">
+                <span class={labelClass}>Email <span aria-hidden="true">*</span></span>
+                <input class={inputClass} type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200" />
+              </label>
+              <label class="block sm:flex-1">
+                <span class={labelClass}>Town / city <span aria-hidden="true">*</span></span>
+                <input class={inputClass} type="text" name="city" autocomplete="address-level2" required maxlength="80" />
+              </label>
+            </div>
+
+            <label class="block">
+              <span class={labelClass}>Position <span aria-hidden="true">*</span></span>
+              <select class={inputClass} name="position" required>
+                <option value="" selected disabled>Select a position</option>
+                {openRoles.map((role) => (
+                  <option value={role.title}>{role.title}</option>
+                ))}
+              </select>
+            </label>
+
+            <div class="flex flex-col gap-4 sm:flex-row">
+              <label class="block sm:flex-1">
+                <span class={labelClass}>Years of HVAC experience</span>
+                <input class={inputClass} type="number" name="yearsExperience" inputmode="numeric" min="0" max="60" step="1" />
+              </label>
+              <label class="block sm:flex-1">
+                <span class={labelClass}>Valid driver's license</span>
+                <select class={inputClass} name="driversLicense">
+                  <option value="">Select</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="block">
+              <span class={labelClass}>Licenses / certifications</span>
+              <input
+                class={inputClass}
+                type="text"
+                name="licenses"
+                maxlength="500"
+                placeholder="Example: RI pipefitter, EPA 608"
+              />
+            </label>
+
+            <label class="block">
+              <span class={labelClass}>Availability / start date</span>
+              <input class={inputClass} type="text" name="availability" maxlength="120" placeholder="Weekdays, or a date you can start" />
+            </label>
+
+            <label class="block">
+              <span class={labelClass}>Tell us about yourself</span>
+              <textarea class={inputClass} name="message" rows="4" maxlength="2000"></textarea>
+            </label>
+
+            <label class="block">
+              <span class={labelClass}>Resume</span>
+              <input
+                class="mt-1 block w-full text-base text-brand-ink file:mr-3 file:rounded-full file:border-0 file:bg-brand-green file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+                type="file"
+                name="resume"
+                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              />
+              <span class="mt-1 block text-xs text-brand-ink/60">Optional. PDF or Word, up to 8 MB.</span>
+            </label>
+
+            <label class="block">
+              <span class={labelClass}>Resume link</span>
+              <input class={inputClass} type="url" name="resumeUrl" inputmode="url" maxlength="500" placeholder="https://" />
+              <span class="mt-1 block text-xs text-brand-ink/60">Optional. Or paste a link to a PDF or Word resume.</span>
+            </label>
+          </div>
+
+          <p data-form-status role="status" aria-live="polite" class="mt-4 min-h-5 text-center text-sm font-semibold"></p>
+
+          <button
+            type="submit"
+            class="mt-2 w-full rounded-full bg-brand-gold px-6 py-3.5 text-base font-bold text-brand-ink shadow-lg hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+          >
+            Submit application
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { wireApplicationForm } from "../scripts/applicationForm";
+
+  const form = document.getElementById("job-application-form") as HTMLFormElement | null;
+  if (form) wireApplicationForm(form);
+</script>

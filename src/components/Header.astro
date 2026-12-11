@@ -45,11 +45,11 @@ const { transparent = false } = Astro.props;
         height={267}
         loading="eager"
         fetchpriority="high"
-        class="logo-img h-16 w-auto"
+        class="logo-img h-12 w-auto xl:h-16"
       />
     </a>
 
-    <nav class="hidden lg:flex items-center gap-2 xl:gap-3 2xl:gap-4 mx-2 text-white font-semibold uppercase text-[11px] xl:text-xs 2xl:text-sm whitespace-nowrap" aria-label="Primary">
+    <nav class="hidden lg:flex items-center gap-1 xl:gap-3 2xl:gap-4 mx-2 text-white font-semibold uppercase text-[10px] xl:text-xs 2xl:text-sm whitespace-nowrap" aria-label="Primary">
       {navItems.map((item) => (
         <div class="relative group py-2">
           <a href={item.href} class="flex items-center gap-1 hover:text-brand-gold transition-colors">
@@ -75,7 +75,7 @@ const { transparent = false } = Astro.props;
 
     <a
       href="tel:14014259879"
-      class="hidden lg:inline-block shrink-0 whitespace-nowrap rounded-full bg-brand-gold px-4 xl:px-6 py-2.5 xl:py-3 font-bold text-brand-ink text-xs xl:text-sm shadow-lg hover:opacity-90 transition-opacity"
+      class="hidden lg:inline-block shrink-0 whitespace-nowrap rounded-full bg-brand-gold px-2.5 xl:px-6 py-2 xl:py-3 font-bold text-brand-ink text-[10px] xl:text-sm shadow-lg hover:opacity-90 transition-opacity"
     >
       CALL 401-425-9879
     </a>
