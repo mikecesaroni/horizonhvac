@@ -57,14 +57,25 @@ const labelClass = "block text-sm font-semibold text-brand-ink";
           </p>
         </div>
 
-        <form id="job-application-form" method="post" action="/careers/" class="relative rounded-3xl border border-brand-green/15 bg-white p-5 shadow-sm sm:p-8" novalidate>
+        <form
+          id="job-application-form"
+          name="job-application"
+          method="POST"
+          action="/"
+          enctype="multipart/form-data"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="relative rounded-3xl border border-brand-green/15 bg-white p-5 shadow-sm sm:p-8"
+        >
+          <input type="hidden" name="form-name" value="job-application" />
+          <input type="hidden" name="pageUrl" value="" />
           <h2 class="text-2xl font-extrabold text-brand-ink">Job application</h2>
           <p class="mt-2 text-sm text-brand-ink/70">Fields marked with * are required.</p>
 
           <div class="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
             <label>
-              Leave this field blank
-              <input type="text" name="hp_field" tabindex="-1" autocomplete="off" />
+              Don’t fill this out
+              <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
             </label>
           </div>
 
@@ -138,9 +149,20 @@ const labelClass = "block text-sm font-semibold text-brand-ink";
             </label>
 
             <label class="block">
+              <span class={labelClass}>Resume</span>
+              <input
+                class="mt-1 block w-full text-base text-brand-ink file:mr-3 file:rounded-full file:border-0 file:bg-brand-green file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+                type="file"
+                name="resume"
+                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              />
+              <span class="mt-1 block text-xs text-brand-ink/60">Optional. PDF or Word, up to 8 MB.</span>
+            </label>
+
+            <label class="block">
               <span class={labelClass}>Resume link</span>
               <input class={inputClass} type="url" name="resumeUrl" inputmode="url" maxlength="500" placeholder="https://" />
-              <span class="mt-1 block text-xs text-brand-ink/60">Paste a link to a PDF or Word resume (Google Drive, Dropbox, or a similar link).</span>
+              <span class="mt-1 block text-xs text-brand-ink/60">Optional. Or paste a link to a PDF or Word resume.</span>
             </label>
           </div>
 
@@ -152,11 +174,6 @@ const labelClass = "block text-sm font-semibold text-brand-ink";
           >
             Submit application
           </button>
-          <noscript>
-            <p class="mt-4 text-center text-sm text-brand-ink/70">
-              This form needs JavaScript. Call <a href="tel:14014259879" class="font-semibold text-brand-green">401-425-9879</a> to apply.
-            </p>
-          </noscript>
         </form>
       </div>
     </div>

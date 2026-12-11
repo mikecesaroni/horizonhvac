@@ -1,188 +1,103 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  APPLICATION_INBOX,
-  applicationSubject,
-  buildGhlPayload,
-  handleApplication,
-  inspectSubmission,
-  mailerMode,
-  notifyRecipients,
-  renderApplicationText,
-} from "./application.js";
+import { buildGhlPayload, fileUrl, handleFormSubmission } from "./application.js";
 
-const valid = {
-  fullName: "Ada Lovelace",
-  phone: "(401) 555-0199",
-  email: "Ada@Example.com",
-  city: "Lincoln",
-  position: "HVAC Installer",
-  yearsExperience: "8",
-  licenses: "RI pipefitter, EPA 608",
-  driversLicense: "Yes",
-  availability: "Can start in two weeks",
-  message: "I have installed heat pumps.",
-  resumeUrl: "https://example.com/ada.pdf",
-  pageUrl: "https://horizonhvacinc.com/careers",
-  hp_field: "",
+const submission = {
+  payload: {
+    id: "sub-1",
+    form_name: "job-application",
+    created_at: "2026-12-11T00:00:00.000Z",
+    data: {
+      "form-name": "job-application",
+      "bot-field": "",
+      fullName: "TEST - Horizon Bot",
+      phone: "401-555-0199",
+      email: "Test@Example.com",
+      city: "Lincoln",
+      position: "Office / Dispatch",
+      yearsExperience: "3",
+      licenses: "EPA 608",
+      driversLicense: "Yes",
+      availability: "Immediately",
+      message: "This is a test application.",
+      resumeUrl: "https://example.com/resume.pdf",
+      resume: { url: "https://api.netlify.com/api/v1/submissions/sub-1/resume", filename: "resume.pdf" },
+      pageUrl: "https://horizonhvacinc.com/careers/",
+    },
+  },
 };
 
-test("subject uses position and name", () => {
-  assert.equal(applicationSubject("HVAC Installer", "Ada Lovelace"), "New job application: HVAC Installer - Ada Lovelace");
+test("file url reads a Netlify upload object or a string", () => {
+  assert.equal(fileUrl({ url: "https://files.example/resume.pdf" }), "https://files.example/resume.pdf");
+  assert.equal(fileUrl("https://files.example/resume.pdf"), "https://files.example/resume.pdf");
+  assert.equal(fileUrl(""), "");
 });
 
-test("mike is always a recipient and extras are deduped", () => {
-  assert.deepEqual(notifyRecipients(""), [APPLICATION_INBOX]);
-  assert.deepEqual(
-    notifyRecipients(" Office@HorizonHVACInc.com , mike@horizonhvacinc.com , not-an-email "),
-    [APPLICATION_INBOX, "office@horizonhvacinc.com"],
+test("GHL payload keeps the application and tags it as a job application", () => {
+  const ghl = buildGhlPayload(submission.payload.data, submission.payload.created_at);
+  assert.equal(ghl.name, "TEST - Horizon Bot");
+  assert.equal(ghl.firstName, "TEST");
+  assert.equal(ghl.lastName, "- Horizon Bot");
+  assert.equal(ghl.email, "test@example.com");
+  assert.equal(ghl.position, "Office / Dispatch");
+  assert.equal(ghl.formType, "job-application");
+  assert.deepEqual(ghl.tags, ["job-application"]);
+  assert.equal(ghl.resumeUrl, "https://example.com/resume.pdf");
+  assert.equal(ghl.resumeFile, "https://api.netlify.com/api/v1/submissions/sub-1/resume");
+  assert.equal(ghl.serviceType, "Job Application");
+});
+
+test("uploaded resume is used when no link was pasted", () => {
+  const ghl = buildGhlPayload(
+    { ...submission.payload.data, resumeUrl: "", fullName: "Ada Lovelace" },
+    "2026-12-11T00:00:00.000Z",
   );
-});
-
-test("mailer mode prefers a complete Resend setup, then SMTP", () => {
-  assert.equal(mailerMode({}), "none");
-  assert.equal(mailerMode({ RESEND_API_KEY: "k" }), "none");
-  assert.equal(mailerMode({ SMTP_USER: "mike@horizonhvacinc.com", SMTP_PASS: "app" }), "smtp");
-  assert.equal(
-    mailerMode({
-      RESEND_API_KEY: "k",
-      APPLICATION_FROM_EMAIL: "Horizon HVAC <notifications@horizonhvacinc.com>",
-      SMTP_USER: "mike@horizonhvacinc.com",
-      SMTP_PASS: "app",
-    }),
-    "resend",
-  );
-});
-
-test("accepts a complete application and normalizes email", () => {
-  const result = inspectSubmission(valid);
-  assert.equal(result.ok, true);
-  assert.equal(result.application.email, "ada@example.com");
-  assert.equal(result.application.yearsExperience, "8");
-  assert.equal(result.application.resumeUrl, "https://example.com/ada.pdf");
-});
-
-test("rejects missing required fields and unknown roles", () => {
-  const result = inspectSubmission({ ...valid, fullName: " ", position: "CEO", email: "nope" });
-  assert.equal(result.ok, false);
-  assert.ok(result.fields.includes("fullName"));
-  assert.ok(result.fields.includes("position"));
-  assert.ok(result.fields.includes("email"));
-});
-
-test("optional fields may be blank, and bad resume or years are rejected", () => {
-  const blank = inspectSubmission({
-    ...valid,
-    yearsExperience: "",
-    licenses: "",
-    driversLicense: "",
-    availability: "",
-    message: "",
-    resumeUrl: "",
-  });
-  assert.equal(blank.ok, true);
-  assert.equal(blank.application.yearsExperience, "");
-
-  assert.ok(inspectSubmission({ ...valid, yearsExperience: "61" }).fields.includes("yearsExperience"));
-  assert.ok(inspectSubmission({ ...valid, resumeUrl: "javascript:alert(1)" }).fields.includes("resumeUrl"));
-  assert.ok(inspectSubmission({ ...valid, driversLicense: "Maybe" }).fields.includes("driversLicense"));
-  assert.ok(inspectSubmission({ ...valid, phone: "555-0199" }).fields.includes("phone"));
-});
-
-test("honeypot short-circuits without an error", () => {
-  const result = inspectSubmission({ ...valid, hp_field: "https://spam.example" });
-  assert.equal(result.spam, true);
-});
-
-test("email body and GHL payload keep the application details", () => {
-  const { application } = inspectSubmission(valid);
-  const text = renderApplicationText(application);
-  assert.match(text, /Full name: Ada Lovelace/);
-  assert.match(text, /Position: HVAC Installer/);
-  assert.match(text, /RI pipefitter, EPA 608/);
-  assert.match(text, /https:\/\/example.com\/ada.pdf/);
-
-  const ghl = buildGhlPayload(application, "2026-12-11T00:00:00.000Z");
+  assert.equal(ghl.resumeUrl, "https://api.netlify.com/api/v1/submissions/sub-1/resume");
   assert.equal(ghl.firstName, "Ada");
   assert.equal(ghl.lastName, "Lovelace");
-  assert.equal(ghl.serviceType, "Job Application");
-  assert.equal(ghl.formType, "job-application");
-  assert.equal(ghl.source, "horizonhvacinc.com");
-  assert.deepEqual(ghl.tags, ["job-application"]);
-  assert.equal(ghl.email, "ada@example.com");
 });
 
-test("single-word names still produce a last name for GoHighLevel", () => {
-  const { application } = inspectSubmission({ ...valid, fullName: "Madonna" });
-  const ghl = buildGhlPayload(application, "2026-12-11T00:00:00.000Z");
-  assert.equal(ghl.firstName, "Madonna");
-  assert.equal(ghl.lastName, "—");
-});
-
-test("handler emails first and only then forwards to GoHighLevel", async () => {
-  const calls = [];
-  const result = await handleApplication(valid, { SMTP_USER: "mike@horizonhvacinc.com", SMTP_PASS: "app" }, {
-    sendEmail: async (message) => {
-      calls.push(["email", message.subject, message.to, message.replyTo]);
-      return { ok: true };
-    },
+test("forwards only job-application submissions to GoHighLevel", async () => {
+  const seen = [];
+  const result = await handleFormSubmission(submission, { GHL_WEBHOOK_URL: "https://example.com/hook" }, {
     forwardToGhl: async (payload) => {
-      calls.push(["ghl", payload.position, payload.email]);
+      seen.push(payload.formType);
       return "forwarded";
     },
   });
+  assert.equal(result.forwarded, true);
+  assert.deepEqual(seen, ["job-application"]);
 
-  assert.equal(result.status, 200);
-  assert.deepEqual(result.body, { ok: true });
-  assert.deepEqual(calls[0], [
-    "email",
-    "New job application: HVAC Installer - Ada Lovelace",
-    [APPLICATION_INBOX],
-    "ada@example.com",
-  ]);
-  assert.equal(calls[1][0], "ghl");
-});
-
-test("handler does not show success when email is not configured", async () => {
-  let forwarded = false;
-  const result = await handleApplication(
-    valid,
-    {},
+  const other = await handleFormSubmission(
+    { payload: { form_name: "quote", data: { fullName: "Ada" } } },
+    { GHL_WEBHOOK_URL: "https://example.com/hook" },
     {
-      sendEmail: async () => ({ ok: false, reason: "not_configured" }),
       forwardToGhl: async () => {
-        forwarded = true;
+        seen.push("nope");
         return "forwarded";
       },
     },
   );
-  assert.equal(result.status, 500);
-  assert.equal(result.body.error, "Server not configured");
-  assert.equal(forwarded, false);
+  assert.equal(other.reason, "ignored");
+  assert.deepEqual(seen, ["job-application"]);
 });
 
-test("honeypot does not send email", async () => {
-  let sent = false;
-  const result = await handleApplication(
-    { ...valid, hp_field: "bot" },
-    { SMTP_USER: "a", SMTP_PASS: "b" },
-    {
-      sendEmail: async () => {
-        sent = true;
-        return { ok: true };
-      },
+test("honeypot and a missing webhook do not call GoHighLevel", async () => {
+  let calls = 0;
+  const deps = {
+    forwardToGhl: async () => {
+      calls += 1;
+      return "forwarded";
     },
+  };
+  const spam = await handleFormSubmission(
+    { payload: { form_name: "job-application", data: { "bot-field": "spam", fullName: "Bot" } } },
+    { GHL_WEBHOOK_URL: "https://example.com/hook" },
+    deps,
   );
-  assert.equal(result.status, 200);
-  assert.equal(sent, false);
-});
+  assert.equal(spam.reason, "spam");
 
-test("strips line breaks from the name used in the subject", () => {
-  const result = inspectSubmission({ ...valid, fullName: "Ada\nBcc: spam@example.com" });
-  assert.equal(result.application.fullName, "Ada Bcc: spam@example.com");
-  assert.equal(
-    applicationSubject(result.application.position, result.application.fullName),
-    "New job application: HVAC Installer - Ada Bcc: spam@example.com",
-  );
-  assert.equal(applicationSubject(result.application.position, result.application.fullName).includes("\n"), false);
+  const missing = await handleFormSubmission(submission, {}, deps);
+  assert.equal(missing.reason, "no-webhook");
+  assert.equal(calls, 0);
 });

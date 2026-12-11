@@ -2,8 +2,3 @@
   command = "npm run build"
   publish = "dist"
   functions = "netlify/functions"
-
-# Nodemailer 10 (job-application email) needs Node 20+. Pin the build and
-# function runtime so Netlify does not fall back to an older version.
-[build.environment]
-  NODE_VERSION = "22"

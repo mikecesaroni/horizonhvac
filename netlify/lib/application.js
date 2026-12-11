@@ -1,224 +1,104 @@
-import { openRoleTitles } from "../../src/data/careers.js";
+// Turns a Netlify Forms `submission-created` event for `job-application`
+// into the same GoHighLevel webhook payload the quote form uses.
+// Email itself is sent by Netlify (Forms → Submission notifications), not here.
 
-// GoHighLevel location email for Horizon HVAC. Quote-form leads land in that
-// CRM; job applications are emailed here and also forwarded to the same webhook.
-export const APPLICATION_INBOX = "mike@horizonhvacinc.com";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-export function applicationSubject(position, fullName) {
-  return `New job application: ${position} - ${fullName}`;
-}
-
-export function notifyRecipients(extraEnv = "") {
-  const extras = String(extraEnv || "")
-    .split(",")
-    .map((value) => value.trim().toLowerCase())
-    .filter((value) => EMAIL_RE.test(value) && value !== APPLICATION_INBOX);
-  return [APPLICATION_INBOX, ...new Set(extras)];
-}
-
-export function mailerMode(env) {
-  if (env.RESEND_API_KEY && env.APPLICATION_FROM_EMAIL) return "resend";
-  if (env.SMTP_USER && env.SMTP_PASS) return "smtp";
-  return "none";
-}
-
-function cleanLine(value, max) {
-  return String(value ?? "")
-    .replace(/[\u0000-\u001F\u007F]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, max);
-}
-
-function cleanMultiline(value, max) {
-  return String(value ?? "")
-    .replace(/\r\n/g, "\n")
+function text(value) {
+  if (value == null) return "";
+  if (typeof value === "object") return "";
+  return String(value)
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
-    .trim()
-    .slice(0, max);
+    .trim();
 }
 
-function digits(value) {
-  return String(value ?? "").replace(/\D/g, "");
-}
-
-export function inspectSubmission(payload) {
-  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
-    return { ok: false, error: "Invalid request body" };
-  }
-
-  if (cleanLine(payload.hp_field, 200)) {
-    return { spam: true };
-  }
-
-  const fullName = cleanLine(payload.fullName, 100);
-  const phone = cleanLine(payload.phone, 30);
-  const email = cleanLine(payload.email, 200).toLowerCase();
-  const city = cleanLine(payload.city, 80);
-  const position = cleanLine(payload.position, 80);
-  const yearsRaw = cleanLine(payload.yearsExperience, 10);
-  const licenses = cleanMultiline(payload.licenses, 500);
-  const driversLicense = cleanLine(payload.driversLicense, 10);
-  const availability = cleanLine(payload.availability, 120);
-  const message = cleanMultiline(payload.message, 2000);
-  const resumeRaw = cleanLine(payload.resumeUrl, 500);
-  const pageUrl = cleanLine(payload.pageUrl, 500);
-
-  const fields = [];
-  if (fullName.length < 2 || !/[a-z]/i.test(fullName)) fields.push("fullName");
-  const phoneDigits = digits(phone);
-  if (phoneDigits.length < 10 || phoneDigits.length > 15) fields.push("phone");
-  if (!EMAIL_RE.test(email)) fields.push("email");
-  if (city.length < 2 || !/[a-z]/i.test(city)) fields.push("city");
-  if (!openRoleTitles.includes(position)) fields.push("position");
-
-  let yearsExperience = "";
-  if (yearsRaw) {
-    if (!/^\d{1,2}$/.test(yearsRaw) || Number(yearsRaw) > 60) fields.push("yearsExperience");
-    else yearsExperience = String(Number(yearsRaw));
-  }
-
-  if (driversLicense && driversLicense !== "Yes" && driversLicense !== "No") {
-    fields.push("driversLicense");
-  }
-
-  let resumeUrl = "";
-  if (resumeRaw) {
-    try {
-      const url = new URL(resumeRaw);
-      if (url.protocol !== "http:" && url.protocol !== "https:") fields.push("resumeUrl");
-      else resumeUrl = url.toString();
-    } catch {
-      fields.push("resumeUrl");
-    }
-  }
-
-  if (fields.length) {
-    return { ok: false, error: "Please check the form and try again.", fields };
-  }
-
-  const safePageUrl = /^https?:\/\//i.test(pageUrl) ? pageUrl : "";
-
-  return {
-    ok: true,
-    application: {
-      fullName,
-      phone,
-      email,
-      city,
-      position,
-      yearsExperience,
-      licenses,
-      driversLicense,
-      availability,
-      message,
-      resumeUrl,
-      pageUrl: safePageUrl,
-    },
-  };
-}
-
-function display(value) {
-  return value ? value : "Not provided";
-}
-
-export function renderApplicationText(application) {
-  return [
-    "New job application for Horizon HVAC",
-    "",
-    `Full name: ${application.fullName}`,
-    `Phone: ${application.phone}`,
-    `Email: ${application.email}`,
-    `Town / city: ${application.city}`,
-    `Position: ${application.position}`,
-    `Years of HVAC experience: ${display(application.yearsExperience)}`,
-    `Licenses / certifications: ${display(application.licenses)}`,
-    `Valid driver's license: ${display(application.driversLicense)}`,
-    `Availability / start date: ${display(application.availability)}`,
-    `Resume link: ${display(application.resumeUrl)}`,
-    "",
-    "About the applicant:",
-    display(application.message),
-    "",
-    `Submitted from: ${display(application.pageUrl)}`,
-  ].join("\n");
+export function fileUrl(value) {
+  if (!value) return "";
+  if (typeof value === "string") return value.trim();
+  if (typeof value === "object" && typeof value.url === "string") return value.url.trim();
+  return "";
 }
 
 export function splitName(fullName) {
-  const parts = fullName.split(" ").filter(Boolean);
+  const parts = text(fullName).split(/\s+/).filter(Boolean);
   return {
-    firstName: parts[0] || fullName,
+    firstName: parts[0] || text(fullName),
     lastName: parts.slice(1).join(" ") || "—",
   };
 }
 
-export function buildGhlPayload(application, submittedAt) {
-  const { firstName, lastName } = splitName(application.fullName);
+export function submissionPayload(body) {
+  if (!body || typeof body !== "object") return null;
+  return body.payload && typeof body.payload === "object" ? body.payload : body;
+}
+
+export function buildGhlPayload(data, submittedAt) {
+  const fields = data || {};
+  const fullName = text(fields.fullName);
+  const { firstName, lastName } = splitName(fullName);
+  const link = text(fields.resumeUrl);
+  const uploaded = fileUrl(fields.resume);
+  const pageUrl = text(fields.pageUrl);
+
   return {
     firstName,
     lastName,
-    name: application.fullName,
-    phone: application.phone,
-    email: application.email,
-    city: application.city,
-    address: application.city,
+    name: fullName,
+    phone: text(fields.phone),
+    email: text(fields.email).toLowerCase(),
+    city: text(fields.city),
+    address: text(fields.city),
     serviceType: "Job Application",
-    position: application.position,
+    position: text(fields.position),
     formType: "job-application",
-    yearsExperience: application.yearsExperience,
-    licenses: application.licenses,
-    driversLicense: application.driversLicense,
-    availability: application.availability,
-    message: application.message,
-    resumeUrl: application.resumeUrl,
+    yearsExperience: text(fields.yearsExperience),
+    licenses: text(fields.licenses),
+    driversLicense: text(fields.driversLicense),
+    availability: text(fields.availability),
+    message: text(fields.message),
+    resumeUrl: link || uploaded,
+    resumeFile: uploaded,
     tags: ["job-application"],
     source: "horizonhvacinc.com",
-    sourcePage: application.pageUrl || "https://horizonhvacinc.com/careers",
+    sourcePage: /^https?:\/\//i.test(pageUrl) ? pageUrl : "https://horizonhvacinc.com/careers",
     submittedAt,
   };
 }
 
-export async function handleApplication(payload, env, deps) {
-  const inspected = inspectSubmission(payload);
-  if (inspected.spam) return { status: 200, body: { ok: true } };
-  if (!inspected.ok) {
-    return { status: 400, body: { error: inspected.error, fields: inspected.fields } };
+export async function forwardToGhl(payload, env) {
+  const response = await fetch(env.GHL_WEBHOOK_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {
+    console.error("GoHighLevel webhook rejected the job application", response.status);
+    return "failed";
+  }
+  return "forwarded";
+}
+
+export async function handleFormSubmission(body, env, deps) {
+  const payload = submissionPayload(body);
+  const formName = payload?.form_name || payload?.data?.["form-name"] || "";
+  if (formName !== "job-application") {
+    return { status: 200, forwarded: false, reason: "ignored" };
   }
 
-  const application = inspected.application;
-  const to = notifyRecipients(env.APPLICATION_NOTIFY_EMAILS);
-  const subject = applicationSubject(application.position, application.fullName);
-  const text = renderApplicationText(application);
-
-  let mailed;
-  try {
-    mailed = await deps.sendEmail({
-      to,
-      subject,
-      text,
-      replyTo: application.email,
-      env,
-    });
-  } catch (error) {
-    console.error("Application email threw", error instanceof Error ? error.message : "unknown");
-    mailed = { ok: false, reason: "failed" };
+  const data = payload?.data || {};
+  if (text(data["bot-field"])) {
+    return { status: 200, forwarded: false, reason: "spam" };
   }
 
-  if (!mailed?.ok) {
-    const notConfigured = mailed?.reason === "not_configured" || mailerMode(env) === "none";
-    return {
-      status: notConfigured ? 500 : 502,
-      body: { error: notConfigured ? "Server not configured" : "Email failed" },
-    };
+  const ghlBody = buildGhlPayload(data, payload?.created_at || new Date().toISOString());
+  if (!env.GHL_WEBHOOK_URL) {
+    console.error("GHL_WEBHOOK_URL is not set; Netlify stored the application but it was not copied to GoHighLevel.");
+    return { status: 200, forwarded: false, reason: "no-webhook" };
   }
 
   try {
-    await deps.forwardToGhl?.(buildGhlPayload(application, new Date().toISOString()), env);
+    const result = await deps.forwardToGhl(ghlBody, env);
+    return { status: 200, forwarded: result === "forwarded", reason: result };
   } catch (error) {
     console.error("GHL forward threw", error instanceof Error ? error.message : "unknown");
+    return { status: 200, forwarded: false, reason: "failed" };
   }
-
-  return { status: 200, body: { ok: true } };
 }
