@@ -27,11 +27,11 @@ export const phoneTel = "tel:+14014259879";
 export const businessSchema = {
   "@context": "https://schema.org",
   "@type": "HVACBusiness",
-  "@id": "https://horizonhvacinc.com/#business",
+  "@id": "https://horizoncomfort.com/#business",
   name: "Horizon HVAC",
-  url: "https://horizonhvacinc.com/",
+  url: "https://horizoncomfort.com/",
   telephone: "+1-401-425-9879",
-  image: "https://horizonhvacinc.com/horizon-hvac-og.jpg",
+  image: "https://horizoncomfort.com/horizon-hvac-og.jpg",
   description:
     "Heating and cooling repair, installation and maintenance for homeowners across all of Rhode Island: furnaces, boilers, heat pumps, ductless mini-splits and central air.",
   areaServed: {
