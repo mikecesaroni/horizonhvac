@@ -22,7 +22,7 @@ const articleSchema = {
   description: post.data.description,
   datePublished: post.data.pubDate.toISOString(),
   author: { "@type": "Organization", name: "Horizon HVAC" },
-  publisher: { "@id": "https://horizonhvacinc.com/#business" },
+  publisher: { "@id": "https://horizoncomfort.com/#business" },
   mainEntityOfPage: new URL(`/blog/${post.id}/`, Astro.site).toString(),
 };
 ---

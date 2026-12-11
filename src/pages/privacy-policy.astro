@@ -1,0 +1,133 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { phoneDisplay, phoneTel } from "../data/business";
+
+// Privacy policy. Linked from Meta lead forms (privacy policy URL) and Google/GoHighLevel
+// SMS compliance. Plain small-business policy; effective date is the day this page shipped.
+// No street address is published on purpose (service-area business), so the contact line
+// is email + phone only. Update the effective date whenever the text changes.
+
+const effectiveDate = "December 11, 2026";
+const contactEmail = "mike@horizonhvacinc.com";
+
+const metaTitle = "Privacy Policy | Horizon Heating, Cooling & Comfort";
+const metaDescription =
+  "How Horizon Heating, Cooling & Comfort (formerly Horizon HVAC) in Rhode Island collects, uses and protects your information, including website forms, lead forms, calls and text messages.";
+---
+
+<BaseLayout title="Privacy Policy" fullTitle={metaTitle} description={metaDescription}>
+  <PageHero eyebrow="Your Privacy" title="Privacy Policy" description={`Effective ${effectiveDate}`} />
+
+  <section class="mx-auto max-w-3xl px-4 py-16 text-brand-ink/80 leading-relaxed">
+    <p>
+      This Privacy Policy explains how Horizon Heating, Cooling &amp; Comfort (formerly Horizon HVAC), a heating and
+      cooling company serving Rhode Island ("Horizon," "we," "us" or "our"), collects, uses and protects your personal
+      information when you visit our website, fill out one of our forms, or contact us by phone, text or email.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-bold text-brand-ink">Information we collect</h2>
+    <p class="mt-3">We collect the information you choose to give us and some information that is collected automatically:</p>
+    <ul class="mt-3 list-disc space-y-2 pl-6">
+      <li>
+        <strong>Website forms.</strong> When you request an estimate or service on our website, we collect the details you
+        enter, such as your name, phone number, email address, service address or town, and a description of your heating
+        or cooling need.
+      </li>
+      <li>
+        <strong>Facebook, Instagram and Google lead forms.</strong> When you submit a lead form on Meta (Facebook or
+        Instagram) or Google, the information you enter, such as your name, phone number, email address and answers to our
+        questions, is shared with us so we can respond to your request.
+      </li>
+      <li>
+        <strong>Calls and text messages.</strong> When you call or text us, we keep your phone number, the date and time,
+        and the contents of the messages and any notes our team makes about your request. Calls may be recorded or
+        logged for quality and training purposes.
+      </li>
+      <li>
+        <strong>Automatically collected information.</strong> Our website and ads use cookies and similar technologies
+        that collect information such as your device and browser type, pages viewed, the ad or link that brought you to
+        us, and approximate location.
+      </li>
+    </ul>
+
+    <h2 class="mt-10 text-2xl font-bold text-brand-ink">How we use your information</h2>
+    <p class="mt-3">We use your information to:</p>
+    <ul class="mt-3 list-disc space-y-2 pl-6">
+      <li>respond to your request, schedule visits, and provide estimates, service and installations;</li>
+      <li>send appointment reminders, quotes, invoices, follow-ups and service-related messages;</li>
+      <li>send offers and updates about our services, where you have agreed to receive them;</li>
+      <li>measure and improve our website and advertising; and</li>
+      <li>keep our business records and meet legal, tax and insurance obligations.</li>
+    </ul>
+    <p class="mt-3">
+      Your information is stored and managed by Horizon and in our customer relationship management (CRM) and
+      communication software, GoHighLevel, along with the service providers we use to run our business, such as
+      scheduling, invoicing, email and text messaging tools. These providers may only use your information to provide
+      services to us.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-bold text-brand-ink">Text messages (SMS)</h2>
+    <p class="mt-3">
+      If you give us your mobile number and agree to receive text messages, we may text you about your request,
+      appointments, estimates, service and, where you agreed, promotions. Message frequency varies. Message and data
+      rates may apply. Consent to receive texts is not a condition of purchasing any goods or services.
+    </p>
+    <p class="mt-3">
+      <strong>To opt out at any time, reply STOP to any text message.</strong> You can reply HELP for help. After you opt
+      out we will send one confirmation message and then stop texting you. Mobile opt-in information and consent are not
+      shared with third parties or affiliates for their own marketing or promotional purposes.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-bold text-brand-ink">We do not sell your information</h2>
+    <p class="mt-3">
+      We do not sell, rent or trade your personal information. We share it only with the service providers described
+      above who help us run our business, when you ask us to, or when the law requires it.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-bold text-brand-ink">Cookies, analytics and advertising</h2>
+    <p class="mt-3">
+      Our website uses cookies and similar tools from Google (including Google Analytics 4 and Google Ads) and Meta (the
+      Meta pixel). These help us understand how visitors use the site, measure whether our ads lead to calls and form
+      submissions, and show our ads to people who may be interested in them. You can block or delete cookies in your
+      browser settings, use Google's
+      <a href="https://adssettings.google.com" class="font-semibold text-brand-green hover:underline" target="_blank" rel="noopener">Ads Settings</a>
+      and Meta's ad preferences to control personalized ads, or opt out of Google Analytics with Google's browser
+      add-on. Blocking cookies may affect how parts of the site work.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-bold text-brand-ink">Keeping your information safe</h2>
+    <p class="mt-3">
+      We take reasonable steps to protect your information, but no website, app or method of electronic storage is
+      completely secure, so we cannot guarantee absolute security. We keep your information only as long as we need it
+      for the purposes above or as the law requires.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-bold text-brand-ink">Your choices</h2>
+    <p class="mt-3">
+      You can ask us to see, correct or delete the personal information we hold about you, or to stop emailing or
+      texting you, by contacting us using the details below. We may need to keep certain records for legal or business
+      reasons.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-bold text-brand-ink">Children</h2>
+    <p class="mt-3">
+      Our website and services are meant for adults. We do not knowingly collect personal information from children
+      under 13.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-bold text-brand-ink">Changes to this policy</h2>
+    <p class="mt-3">
+      We may update this policy from time to time. The effective date at the top of this page shows when it was last
+      changed.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-bold text-brand-ink">Contact us</h2>
+    <p class="mt-3">Questions about this policy or your information? Contact Horizon Heating, Cooling &amp; Comfort:</p>
+    <ul class="mt-3 space-y-1">
+      <li>Email: <a href={`mailto:${contactEmail}`} class="font-semibold text-brand-green hover:underline">{contactEmail}</a></li>
+      <li>Phone: <a href={phoneTel} class="font-semibold text-brand-green hover:underline">{phoneDisplay}</a></li>
+      <li>Serving all of Rhode Island</li>
+    </ul>
+  </section>
+</BaseLayout>

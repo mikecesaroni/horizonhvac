@@ -6,7 +6,7 @@ import { serviceAreas } from "../data/serviceAreas";
 // real service and town data. llms.txt is an emerging convention: a plain-text
 // summary telling AI assistants what this business does and which pages matter.
 
-const SITE = "https://horizonhvacinc.com";
+const SITE = "https://horizoncomfort.com";
 
 export const GET: APIRoute = () => {
   const serviceLines = services

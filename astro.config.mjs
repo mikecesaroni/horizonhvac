@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://horizonhvacinc.com',
+  site: 'https://horizoncomfort.com',
   redirects: {
     '/maintenance-plans': '/horizon-comfort-club/',
   },
