@@ -10,7 +10,7 @@ import { phoneDisplay, phoneTel } from "../data/business";
 
 const metaTitle = "Horizon Comfort Club | Horizon HVAC";
 const metaDescription =
-  "Horizon Comfort Club is $41.67 a month or $500 a year and covers up to 4 systems in your home. Spring and fall tune-ups, VIP priority scheduling, and 15% off repair labor and parts.";
+  "Horizon Comfort Club is $450 a year or $39 a month and covers up to 4 systems in your home. Save $18 when you pay for the year upfront. Includes 2 visits a year, VIP priority scheduling, and 15% off repair labor and parts.";
 
 const included = horizonComfortClub.benefits.join("; ");
 
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "How much does the Horizon Comfort Club cost?",
-    a: `The Horizon Comfort Club is ${horizonComfortClub.annualPrice} a year or ${horizonComfortClub.monthlyPrice} a month. ${horizonComfortClub.coverage}.`,
+    a: `The Horizon Comfort Club is ${horizonComfortClub.annualPrice} a year or ${horizonComfortClub.monthlyPrice} a month. ${horizonComfortClub.upfrontSavings}. ${horizonComfortClub.coverage}.`,
   },
   {
     q: "How many systems does the Horizon Comfort Club cover?",
@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: "When are the tune-ups?",
-    a: "The Horizon Comfort Club includes annual HVAC maintenance tune-ups in spring and fall. Seasonal maintenance reminders are sent by email and SMS.",
+    a: "The Horizon Comfort Club includes 2 visits a year: spring and fall HVAC maintenance tune-ups. Seasonal maintenance reminders are sent by email and SMS.",
   },
   {
     q: "Who supplies the air filters?",
@@ -104,7 +104,7 @@ const planSchema = {
   <PageHero
     eyebrow="Membership"
     title="Horizon Comfort Club"
-    description="Spring and fall tune-ups, VIP priority scheduling, and 15% off repairs, for up to 4 systems."
+    description="2 visits a year, VIP priority scheduling, and 15% off repairs, for up to 4 systems."
     breadcrumbs={[
       { label: "Home", href: "/" },
       { label: "Horizon Comfort Club", href: "/horizon-comfort-club/" },
@@ -118,7 +118,7 @@ const planSchema = {
       <div class="rounded-2xl bg-brand-green/5 p-8 text-center">
         <h2 class="text-xl font-bold text-brand-ink">Join the Horizon Comfort Club</h2>
         <p class="mt-2 text-brand-ink/75">
-          {horizonComfortClub.annualPrice} a year or {horizonComfortClub.monthlyPrice} a month. {horizonComfortClub.coverage}.
+          {horizonComfortClub.annualPrice} a year or {horizonComfortClub.monthlyPrice} a month. {horizonComfortClub.upfrontSavings}. {horizonComfortClub.coverage}.
         </p>
         <div class="mt-5 flex flex-wrap justify-center gap-4">
           <a
