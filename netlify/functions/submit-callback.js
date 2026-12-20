@@ -1,6 +1,9 @@
-// Callback forms have a separate legacy GHL workflow. Configure its destination
-// explicitly before deployment; never fall back to the main quote-form webhook.
+// Preserve the exact public callback destination used by all four legacy forms.
+// An optional dedicated override supports isolated tests or a future workflow move;
+// never substitute the unrelated main quote-form webhook.
 import { getSourceLabel } from "./lib/source.js";
+
+export const LEGACY_CALLBACK_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/uS1bbLDZy37ILm4TvVf0/webhook-trigger/afbc9abe-a07a-4229-a0c8-86783344de2d";
 
 const CALLBACK_PAGES = {
   "ac-repair.html": "/ac-repair",
@@ -71,7 +74,8 @@ export async function handleCallback(req, {
     return respond({ error: "Name, phone, service and a valid source page are required" }, 400, nativeForm, page);
   }
 
-  const webhookUrl = typeof env.GHL_CALLBACK_WEBHOOK_URL === "string" ? env.GHL_CALLBACK_WEBHOOK_URL.trim() : "";
+  const override = typeof env.GHL_CALLBACK_WEBHOOK_URL === "string" ? env.GHL_CALLBACK_WEBHOOK_URL.trim() : "";
+  const webhookUrl = override || LEGACY_CALLBACK_WEBHOOK_URL;
   try {
     if (!webhookUrl || new URL(webhookUrl).protocol !== "https:") throw new Error("Invalid configuration");
   } catch {

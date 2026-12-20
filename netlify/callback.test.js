@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { handleCallback } from "./functions/submit-callback.js";
+import { handleCallback, LEGACY_CALLBACK_WEBHOOK_URL } from "./functions/submit-callback.js";
 
 const env = { GHL_CALLBACK_WEBHOOK_URL: "https://callback.example.test/legacy-workflow" };
 const data = {
@@ -74,15 +74,35 @@ test("native URL-encoded forms receive a readable HTML acknowledgement", async (
   assert.equal(forwarded.pageUrl, "https://horizoncomfort.com/heating-repair");
 });
 
-test("missing dedicated callback environment never falls back to the quote webhook", async () => {
-  let calls = 0;
-  const response = await handleCallback(request(), {
-    env: { GHL_WEBHOOK_URL: "https://quote.example.test/other-workflow" },
-    fetchImpl: async () => { calls += 1; return new Response(null, { status: 200 }); },
-  });
-  assert.equal(response.status, 503);
-  assert.equal(calls, 0);
-  assert.equal((await response.json()).ok, undefined);
+test("missing or blank override preserves the legacy callback route and ignores the quote webhook", async () => {
+  for (const override of [undefined, "", "   "]) {
+    let seen;
+    const response = await handleCallback(request(), {
+      env: {
+        GHL_CALLBACK_WEBHOOK_URL: override,
+        GHL_WEBHOOK_URL: "https://quote.example.test/other-workflow",
+      },
+      fetchImpl: async (url, options) => {
+        seen = { url, payload: Object.fromEntries(new URLSearchParams(options.body)) };
+        return new Response(null, { status: 202 });
+      },
+    });
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { ok: true });
+    assert.equal(seen.url, LEGACY_CALLBACK_WEBHOOK_URL);
+    for (const key of ["name", "phone", "service", "page"]) assert.equal(seen.payload[key], data[key]);
+  }
+});
+
+test("an invalid explicit callback override fails without falling back to another destination", async () => {
+  for (const override of ["not-a-url", "http://callback.example.test/insecure"]) {
+    const response = await handleCallback(request(), {
+      env: { GHL_CALLBACK_WEBHOOK_URL: override },
+      fetchImpl: forbiddenFetch,
+    });
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).ok, undefined);
+  }
 });
 
 test("invalid method and content type are rejected before forwarding", async () => {
@@ -142,8 +162,11 @@ test("native errors show a phone fallback and no success claim", async () => {
   const form = new Request("https://horizoncomfort.com/.netlify/functions/submit-callback", {
     method: "POST", body: new URLSearchParams(data),
   });
-  const response = await handleCallback(form, { env: {}, fetchImpl: forbiddenFetch });
-  assert.equal(response.status, 503);
+  const response = await handleCallback(form, {
+    env: {},
+    fetchImpl: async () => new Response("rejected", { status: 400 }),
+  });
+  assert.equal(response.status, 502);
   const html = await response.text();
   assert.match(html, /tel:\+14014259879/);
   assert.match(html, /couldn't confirm/);
