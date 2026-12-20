@@ -100,29 +100,8 @@
     if (a) call(a);
   });
 
-  // Legacy static forms still post through their existing iframe until the
-  // callback endpoint is configured. Their migration is a separate change.
-  function wireStaticForms() {
-    var frame = document.querySelector('iframe[name="ghl_submit"]');
-    if (!frame) return;
-    var armed = false;
-    var svc = "unspecified";
-    document.addEventListener("submit", function (e) {
-      var f = e.target;
-      if (f && f.getAttribute && f.getAttribute("target") === "ghl_submit") {
-        armed = true;
-        var sel = f.querySelector && f.querySelector('select[name="service"]');
-        if (sel && sel.value) svc = sel.value;
-      }
-    }, true);
-    frame.addEventListener("load", function () {
-      if (!armed) return;
-      armed = false;
-      lead({ form_location: location.pathname, service_type: svc });
-    });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireStaticForms);
-  else wireStaticForms();
+  // Callback-form leads are recorded by horizon-callback-form.js only after
+  // the same-origin server confirms the upstream webhook accepted them.
 
   // Google calls this callback only when it supplies a forwarding number.
   // Updating text alone would leave icon-only and "Call Now" links dialing the

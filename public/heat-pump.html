@@ -42,7 +42,8 @@ footer a{color:#fff}
 .sticky .book{background:#0b0b0b;color:#fff}
 body{padding-bottom:74px}
 </style>
-<script src="/horizon-tracking.js?v=3"></script>
+<script src="/horizon-tracking.js?v=4"></script>
+<script src="/horizon-callback-form.js?v=1" defer></script>
 </head>
 <body>
 <!-- DRAFT, not published. Deploy via Netlify once approved. -->
@@ -82,7 +83,7 @@ body{padding-bottom:74px}
   <div class="form-sec" id="quote">
     <h2>Get your free heat pump estimate</h2>
     <p style="font-size:15px;color:#42546a">Fill this out and we'll call you back fast, usually within the hour during business hours.</p>
-    <form action="https://services.leadconnectorhq.com/hooks/uS1bbLDZy37ILm4TvVf0/webhook-trigger/afbc9abe-a07a-4229-a0c8-86783344de2d" method="post" target="ghl_submit" onsubmit="this.style.display='none';document.getElementById('quote-success').style.display='block';">
+    <form data-horizon-callback action="/.netlify/functions/submit-callback" method="post">
       <input type="hidden" name="page" value="heat-pump.html">
       <label for="name">Name</label>
       <input id="name" name="name" type="text" required autocomplete="name">
@@ -92,18 +93,18 @@ body{padding-bottom:74px}
       <select id="service" name="service">
         <option>AC Repair</option>
         <option>Heating Repair</option>
-        <option>Heat Pump Install / Replace</option>
+        <option selected>Heat Pump Install / Replace</option>
         <option>Maintenance</option>
         <option>Emergency Service</option>
         <option>Something else</option>
       </select>
       <button type="submit">Request My Callback</button>
+      <p data-callback-status role="status" aria-live="polite" style="margin-top:12px;font-size:14px;font-weight:600"></p>
     </form>
-    <div id="quote-success" style="display:none;text-align:center;padding:26px 8px">
+    <div id="quote-success" role="status" tabindex="-1" style="display:none;text-align:center;padding:26px 8px">
       <p style="font-size:21px;font-weight:800;color:#0c7a3e">You're all set.</p>
       <p style="font-size:15px;color:#42546a;margin-top:8px">A real person from our Rhode Island office will call you back shortly. Need us faster?<br><a href="tel:+14014259879" style="color:#0c7a3e;font-weight:800">(401) 425-9879</a></p>
     </div>
-    <iframe name="ghl_submit" title="form submission" style="display:none" aria-hidden="true"></iframe>
     <p class="fine">No spam. No robo-calls. A real person from our Rhode Island office.</p>
   </div>
 </div>

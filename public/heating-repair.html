@@ -42,7 +42,8 @@ footer a{color:#fff}
 .sticky .book{background:#0b0b0b;color:#fff}
 body{padding-bottom:74px}
 </style>
-<script src="/horizon-tracking.js?v=3"></script>
+<script src="/horizon-tracking.js?v=4"></script>
+<script src="/horizon-callback-form.js?v=1" defer></script>
 <!-- Meta pixel 1537210114875536 for /heating-repair. Google Ads + GA4 are already handled by /horizon-tracking.js; do not add gtag here. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -51,24 +52,6 @@ body{padding-bottom:74px}
   window.__hzMetaPixel = true;
   fbq('init', '1537210114875536');
   fbq('track', 'PageView');
-  var armed = false, sent = 0;
-  document.addEventListener('submit', function (e) {
-    var f = e.target;
-    if (f && f.getAttribute && f.getAttribute('target') === 'ghl_submit') armed = true;
-  }, true);
-  function wire() {
-    var fr = document.querySelector('iframe[name="ghl_submit"]');
-    if (!fr) return;
-    fr.addEventListener('load', function () {
-      if (!armed) return;
-      armed = false;
-      var now = Date.now();
-      if (now - sent < 3000) return;
-      sent = now;
-      fbq('track', 'Lead');
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
     if (a) fbq('track', 'Contact');
@@ -115,7 +98,7 @@ body{padding-bottom:74px}
   <div class="form-sec" id="quote">
     <h2>Get your heat back on</h2>
     <p style="font-size:15px;color:#42546a">Fill this out and we'll call you back fast, usually within the hour during business hours.</p>
-    <form action="https://services.leadconnectorhq.com/hooks/uS1bbLDZy37ILm4TvVf0/webhook-trigger/afbc9abe-a07a-4229-a0c8-86783344de2d" method="post" target="ghl_submit" onsubmit="this.style.display='none';document.getElementById('quote-success').style.display='block';">
+    <form data-horizon-callback action="/.netlify/functions/submit-callback" method="post">
       <input type="hidden" name="page" value="heating-repair.html">
       <label for="name">Name</label>
       <input id="name" name="name" type="text" required autocomplete="name">
@@ -131,12 +114,12 @@ body{padding-bottom:74px}
         <option>Something else</option>
       </select>
       <button type="submit">Request My Callback</button>
+      <p data-callback-status role="status" aria-live="polite" style="margin-top:12px;font-size:14px;font-weight:600"></p>
     </form>
-    <div id="quote-success" style="display:none;text-align:center;padding:26px 8px">
+    <div id="quote-success" role="status" tabindex="-1" style="display:none;text-align:center;padding:26px 8px">
       <p style="font-size:21px;font-weight:800;color:#0c7a3e">You're all set.</p>
       <p style="font-size:15px;color:#42546a;margin-top:8px">A real person from our Rhode Island office will call you back shortly. Need us faster?<br><a href="tel:+14014259879" style="color:#0c7a3e;font-weight:800">(401) 425-9879</a></p>
     </div>
-    <iframe name="ghl_submit" title="form submission" style="display:none" aria-hidden="true"></iframe>
     <p class="fine">No spam. No robo-calls. A real person from our Rhode Island office.</p>
   </div>
 </div>
