@@ -1,7 +1,7 @@
 ---
 h1: Boiler Repair & Replacement in Rhode Island
 metaTitle: Boiler Repair & Replacement in Rhode Island | Horizon HVAC
-description: No heat or a leaking boiler? Horizon HVAC repairs and replaces boilers across Rhode Island. Call 401-425-9879.
+description: Boiler not heating, leaking, or shutting down? Compare repair and replacement options for your Rhode Island home. Call Horizon HVAC at 401-425-9879.
 serviceType: Boiler repair and replacement
 faqs:
   - q: Why does my boiler's pilot light keep going out?
@@ -16,9 +16,11 @@ faqs:
     a: In some homes, a heat pump can handle part or all of the heating, and some homeowners keep the boiler as backup. Whether it makes sense depends on the house. Ask us about it when we quote.
 ---
 
-When a boiler quits in a Rhode Island January, you don't want a sales pitch. You want to know what failed, what it takes to fix, and whether the boiler has another winter in it. That is how Horizon HVAC approaches every boiler call, from a stubborn pilot to a full replacement.
+When a boiler quits in a Rhode Island January, you want to know what failed, what it takes to fix, and whether it has another winter in it. Horizon HVAC provides boiler repair and replacement across the state, with repair costs and replacement options explained before work starts.
 
 **Call [401-425-9879](tel:+14014259879)** to talk to us about a boiler that won't heat, leaks, or keeps shutting down.
+
+Have a forced-air furnace instead of a boiler? Start with our [furnace and heating repair](/services/heating-repair/) service.
 
 ## Signs your boiler needs attention
 
@@ -36,7 +38,7 @@ A dripping relief valve or any fuel smell is not something to wait on. If you sm
 
 **Boiler repair.** We start by finding the cause, not swapping parts and hoping. Typical boiler calls include ignition and pilot problems, failed circulator pumps, zone valves, thermostats and controls, expansion tank and pressure problems, and leaks. We explain what we found, give you the repair cost before we start, and tell you plainly if the repair isn't worth it.
 
-**Boiler replacement.** If a boiler is leaking from the heat exchanger or has become unreliable, replacing it can cost less over time than repeated repairs. We walk through your options, such as a like-for-like replacement, a higher-efficiency boiler, or adding a heat pump for part of your heating.
+**Boiler replacement.** If a boiler is leaking from the heat exchanger or has become unreliable, replacing it can cost less over time than repeated repairs. We walk through your options, such as a like-for-like replacement, a higher-efficiency boiler, or [adding a heat pump](/services/heat-pump-installation/) for part of your heating.
 
 **What a replacement includes.** Sizing the new boiler to your home's actual heat loss rather than the size of the old one, the piping and venting changes the job needs, controls and thermostat setup, and testing the system before we leave.
 

@@ -31,6 +31,7 @@ const relatedBySlug: Record<string, { href: string; label: string }[]> = {
   "heating-repair": [
     { href: "/services/boiler-repair-replacement/", label: "Boiler repair & replacement" },
     { href: "/services/furnace-replacement/", label: "Furnace replacement" },
+    { href: "/services/heat-pump-installation/", label: "Heat pump installation" },
     { href: "/services/oil-to-gas-conversion/", label: "Oil to gas conversion" },
   ],
   installation: [
@@ -40,8 +41,9 @@ const relatedBySlug: Record<string, { href: string; label: string }[]> = {
     { href: "/services/boiler-repair-replacement/", label: "Boiler replacement" },
   ],
   "ductless-mini-splits": [
-    { href: "/services/heat-pump-installation/", label: "Heat pump installation" },
+    { href: "/services/heat-pump-installation/", label: "Ducted and ductless heat pump installation" },
     { href: "/services/ac-installation/", label: "AC installation" },
+    { href: "/services/heating-repair/", label: "Furnace and heating repair" },
   ],
   "ac-repair": [
     { href: "/services/ac-installation/", label: "AC installation" },
@@ -76,7 +78,7 @@ const serviceSchema = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(serviceSchema)} />
   <PageHero
     eyebrow="Services"
-    title={h1}
+    title={service.heading ?? h1}
     description={service.description}
     breadcrumbs={[
       { label: "Home", href: "/" },
