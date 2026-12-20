@@ -56,7 +56,7 @@ Many Rhode Island homeowners are replacing aging furnaces with heat pumps, or pa
 - **Licensed and insured in Rhode Island.** Rhode Island licenses individual technicians, so you can ask who is responsible for your job and check them at [dlt.ri.gov](https://dlt.ri.gov).
 - **The price first.** You see the scope and the price before work starts.
 - **Honest about repairs.** If repairing your furnace is the better value, we'll say so.
-- **Responsive.** Call 401-425-9879. We're open daily from 7 AM to 8 PM, and we'll tell you how soon we can get there.
+- **Responsive.** Call 401-425-9879. Open 24 hours. We'll tell you how soon we can get there.
 
 ## Where we install furnaces
 

@@ -40,7 +40,7 @@ Related pages: [Boiler repair & replacement](/services/boiler-repair-replacement
 
 - Local team that serves all of Rhode Island
 - Licensed and insured in Rhode Island (check any contractor at [dlt.ri.gov](https://dlt.ri.gov) and [dbr.ri.gov](https://dbr.ri.gov))
-- Open daily 7 AM to 8 PM
+- Open 24 hours
 - Price explained before work starts
 
 ## Need service in Warwick?
