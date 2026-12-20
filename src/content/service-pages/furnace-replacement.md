@@ -1,7 +1,7 @@
 ---
 h1: Furnace Replacement in Rhode Island
-metaTitle: Furnace Replacement in Rhode Island | Horizon HVAC
-description: Old or failing furnace? Horizon HVAC installs replacement furnaces across Rhode Island. Call 401-425-9879.
+metaTitle: Furnace Replacement & Installation in RI | Horizon HVAC
+description: Compare furnace replacement options for your Rhode Island home, with proper sizing, ductwork checks and clear pricing. Call Horizon HVAC at 401-425-9879.
 serviceType: Furnace replacement
 faqs:
   - q: How do I know whether to repair or replace my furnace?
@@ -16,9 +16,11 @@ faqs:
     a: Sometimes. It depends on whether gas is available at your street. See our oil-to-gas conversion page.
 ---
 
-A furnace that fails in the middle of a cold snap is stressful, and the repair-or-replace question usually comes at the worst time. Horizon HVAC helps Rhode Island homeowners make that call with clear prices, then installs the new system properly if replacement is the right move.
+A furnace that fails in the middle of a cold snap is stressful, and replacement is not always the answer. Horizon HVAC helps Rhode Island homeowners compare furnace repair and replacement with clear prices. If a new furnace is the right move, we size it for the home, check the ductwork and install and test the system.
 
 **Call [401-425-9879](tel:+14014259879)** to talk through your furnace, or to schedule a replacement estimate.
+
+Not sure it needs to be replaced? Our [furnace and heating repair](/services/heating-repair/) service starts with finding the cause of the problem.
 
 ## Signs it may be time to replace your furnace
 
@@ -36,7 +38,7 @@ A cracked heat exchanger or a CO alarm is not something to push through the wint
 
 **A proper sizing check.** A new furnace should match your home, not just the old nameplate. We size equipment based on your home's layout and insulation and check that your ductwork can carry the airflow.
 
-**Clear options.** We usually present a few choices, such as standard-efficiency and high-efficiency models, and explain what each one means for your home and fuel costs.
+**Clear options.** We usually present a few choices, such as standard-efficiency and high-efficiency models, and explain what each one means for your home and fuel costs. If you are also considering changing fuels, read about [oil-to-gas conversion](/services/oil-to-gas-conversion/).
 
 **Installation done carefully.** Removing the old furnace, setting the new one, connecting the fuel supply and electrical, venting and condensate where needed, and a new thermostat if it's a good fit.
 

@@ -1,6 +1,8 @@
 export type Service = {
   slug: string;
   name: string;
+  /** Optional page heading; keeps the service name used by navigation and schema stable. */
+  heading?: string;
   summary: string;
   description: string;
   featured?: boolean;
@@ -53,13 +55,14 @@ export const services: Service[] = [
   {
     slug: "heating-repair",
     name: "Heating Repair",
+    heading: "Heating & Furnace Repair in Rhode Island",
     summary: "Furnace and heating system repair.",
     description:
-      "When your furnace stops working, Horizon HVAC responds quickly with dependable repairs that restore warmth and comfort without adding stress to your busy day.",
+      "Furnace blowing cold air, short cycling, or refusing to start? Horizon HVAC diagnoses and repairs gas, oil, and electric heating systems across Rhode Island. We explain the fault and your repair options before work begins.",
     featured: true,
-    metaTitle: "Furnace & Heating Repair in Rhode Island | Horizon HVAC",
+    metaTitle: "Heating & Furnace Repair in Rhode Island | Horizon HVAC",
     metaDescription:
-      "Furnace not heating, short-cycling, or making noise? Horizon HVAC repairs gas, oil, and electric heating systems fast across Rhode Island. Same-day service.",
+      "No heat, cold air, or a furnace that keeps shutting off? Get heating repairs across Rhode Island with clear options. Call Horizon HVAC at 401-425-9879.",
     signs: [
       "The furnace runs but blows cold or lukewarm air",
       "Short cycling, the system turns on and off repeatedly",
@@ -94,10 +97,10 @@ export const services: Service[] = [
     slug: "boiler-repair-replacement",
     name: "Boiler Repair & Replacement",
     summary: "Boiler repair and replacement for Rhode Island homes.",
-    description: "No heat, a leaking boiler, or a system that keeps shutting down. We find the cause and talk through repair or replacement.",
+    description: "Boiler not heating, leaking, or shutting down? Horizon HVAC helps Rhode Island homeowners compare a repair with a replacement sized to the home.",
     metaTitle: "Boiler Repair & Replacement in Rhode Island | Horizon HVAC",
     metaDescription:
-      "No heat or a leaking boiler? Horizon HVAC repairs and replaces boilers across Rhode Island. Call 401-425-9879.",
+      "Boiler not heating, leaking, or shutting down? Compare repair and replacement options for your Rhode Island home. Call Horizon HVAC at 401-425-9879.",
     signs: [],
     whatWeDo: [],
     faqs: [],
@@ -106,10 +109,10 @@ export const services: Service[] = [
     slug: "furnace-replacement",
     name: "Furnace Replacement",
     summary: "Furnace replacement when repair is no longer the better value.",
-    description: "A clear repair-or-replace conversation, then a new furnace installed and tested if replacement is the right move.",
-    metaTitle: "Furnace Replacement in Rhode Island | Horizon HVAC",
+    description: "Compare furnace replacement options for your Rhode Island home. We check heating needs and ductwork, explain the price, then install and test the new system.",
+    metaTitle: "Furnace Replacement & Installation in RI | Horizon HVAC",
     metaDescription:
-      "Old or failing furnace? Horizon HVAC installs replacement furnaces across Rhode Island. Call 401-425-9879.",
+      "Compare furnace replacement options for your Rhode Island home, with proper sizing, ductwork checks and clear pricing. Call Horizon HVAC at 401-425-9879.",
     signs: [],
     whatWeDo: [],
     faqs: [],
@@ -207,10 +210,10 @@ export const services: Service[] = [
     slug: "heat-pump-installation",
     name: "Heat Pump Installation",
     summary: "Ductless and ducted heat pumps, including Mitsubishi Electric.",
-    description: "Heat pumps that heat and cool, including Mitsubishi Electric ductless systems, sized to the house.",
+    description: "Ducted and ductless heat pump installation for Rhode Island homes, including Mitsubishi Electric mini-splits. We plan the system around your layout, heating needs and backup heat.",
     metaTitle: "Heat Pump Installation in Rhode Island | Horizon HVAC",
     metaDescription:
-      "Ductless and ducted heat pump installation for Rhode Island homes, including Mitsubishi Electric. Call Horizon HVAC at 401-425-9879.",
+      "Ducted and ductless heat pump installation in Rhode Island. Get a system sized for your home and discuss backup heat. Call Horizon HVAC at 401-425-9879.",
     signs: [],
     whatWeDo: [],
     faqs: [],
@@ -218,12 +221,13 @@ export const services: Service[] = [
   {
     slug: "ductless-mini-splits",
     name: "Ductless Mini-Splits",
+    heading: "Ductless Mini-Split Installation & Repair in Rhode Island",
     summary: "Ductless mini-split and heat pump installation & repair.",
     description:
-      "Ductless mini-split systems heat and cool room by room without ductwork, ideal for older Rhode Island homes, additions, finished attics, and any space a duct run was never going to reach.",
-    metaTitle: "Ductless Mini-Split Install & Repair in RI | Horizon HVAC",
+      "Need a mini-split installed, repaired, or serviced? Horizon HVAC works on ductless systems across Rhode Island, including systems we did not install. We help you plan single-zone or multi-zone comfort for homes without ductwork.",
+    metaTitle: "Ductless Mini-Split Installation & Repair in RI | Horizon HVAC",
     metaDescription:
-      "Ductless mini-split and heat pump installation, repair, and service across Rhode Island. Room-by-room comfort without ductwork, with Clean Heat RI rebate help.",
+      "Ductless mini-split installation, repair and service in Rhode Island. Single-zone and multi-zone options for your home. Call Horizon HVAC at 401-425-9879.",
     signs: [
       "You have rooms that never get comfortable no matter what the thermostat says",
       "You're heating or cooling an addition, attic, garage, or sunroom with no ductwork",

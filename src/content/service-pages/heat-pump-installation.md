@@ -1,7 +1,7 @@
 ---
 h1: Heat Pump Installation in Rhode Island
 metaTitle: Heat Pump Installation in Rhode Island | Horizon HVAC
-description: Ductless and ducted heat pump installation for Rhode Island homes, including Mitsubishi Electric. Call Horizon HVAC at 401-425-9879.
+description: Ducted and ductless heat pump installation in Rhode Island. Get a system sized for your home and discuss backup heat. Call Horizon HVAC at 401-425-9879.
 serviceType: Heat pump and ductless mini-split installation
 faqs:
   - q: Do heat pumps work in Rhode Island winters?
@@ -18,7 +18,7 @@ faqs:
     a: A one-room system and a whole-house system are different jobs. We explain the schedule before work starts.
 ---
 
-A heat pump heats your home in winter and cools it in summer using one system. Modern cold-climate models are built for New England winters, and more Rhode Island homeowners are using them to replace oil, propane or electric baseboard heat, or to add comfort to rooms the old system never reached. Horizon HVAC designs and installs ductless and ducted heat pumps for homes across the state.
+Horizon HVAC designs and installs ducted and ductless heat pumps for Rhode Island homes. One system supplies heating in winter and cooling in summer, whether you are replacing older equipment or adding comfort to rooms the existing system never reached. We size the system around the house and discuss whether to keep your furnace or boiler as backup.
 
 **Call [401-425-9879](tel:+14014259879)** to ask whether a heat pump makes sense for your house.
 
@@ -39,9 +39,11 @@ A heat pump heats your home in winter and cools it in summer using one system. M
 
 **Sizing the right way.** We size heat pumps from your home's heating and cooling needs, not just square footage, because an oversized unit short-cycles and an undersized one struggles in winter. We also talk through whether to keep your current furnace or boiler as backup.
 
+If you are comparing equipment, we can also walk through [furnace replacement](/services/furnace-replacement/) or [boiler repair and replacement](/services/boiler-repair-replacement/) so you can weigh the options for your home.
+
 **Installation and testing.** Mounting the indoor and outdoor units, running line sets and drain, wiring, and testing in both heating and cooling before we leave.
 
-**Servicing existing heat pumps.** Already have one? We repair and service mini-splits and heat pumps, including ones we didn't install. See [ductless mini-splits](/services/ductless-mini-splits/).
+**Servicing existing heat pumps.** Already have one? We repair and service mini-splits and heat pumps, including ones we didn't install. See [ductless mini-split repair and service](/services/ductless-mini-splits/).
 
 ## Clean Heat RI
 
