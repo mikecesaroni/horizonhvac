@@ -13,7 +13,8 @@
 # whose path starts with /.netlify, and that namespace is not matched by these
 # splats, so POST /.netlify/functions/submit-quote still reaches the function
 # instead of being turned into a GET. The quote form posts to that relative
-# path. The static landing-page forms post to the GoHighLevel webhook.
+# path. The static landing-page forms post to submit-callback, which uses a dedicated
+# GHL_CALLBACK_WEBHOOK_URL environment variable for their existing workflow.
 
 [[redirects]]
   from = "https://horizonhvacinc.com/*"
