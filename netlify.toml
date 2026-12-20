@@ -106,3 +106,183 @@
   from = "/bristol-heat-pump-installation/"
   to = "/services/heat-pump-installation/"
   status = 301
+
+# Legacy URLs reported in Search Console after the WordPress/Astro migration.
+# Each destination covers the same service or locality. Do not catch all 404s
+# or send unrelated retired content to the home page. The old-domain rules
+# above first preserve the path and query string on horizoncomfort.com.
+
+[[redirects]]
+from = "/sitemap_index.xml"
+to = "/sitemap-index.xml"
+status = 301
+
+[[redirects]]
+from = "/pawtucket-ri"
+to = "/service-areas/pawtucket/"
+status = 301
+
+[[redirects]]
+from = "/pawtucket-ri/"
+to = "/service-areas/pawtucket/"
+status = 301
+
+[[redirects]]
+from = "/hvac-berkeley-cumberland-ri"
+to = "/service-areas/cumberland/"
+status = 301
+
+[[redirects]]
+from = "/hvac-berkeley-cumberland-ri/"
+to = "/service-areas/cumberland/"
+status = 301
+
+[[redirects]]
+from = "/hvac-cumberland-hill-cumberland-ri"
+to = "/service-areas/cumberland/"
+status = 301
+
+[[redirects]]
+from = "/hvac-cumberland-hill-cumberland-ri/"
+to = "/service-areas/cumberland/"
+status = 301
+
+[[redirects]]
+from = "/hvac-bristol-ri"
+to = "/service-areas/bristol/"
+status = 301
+
+[[redirects]]
+from = "/hvac-bristol-ri/"
+to = "/service-areas/bristol/"
+status = 301
+
+[[redirects]]
+from = "/best-hvac-cumberland-ri"
+to = "/service-areas/cumberland/"
+status = 301
+
+[[redirects]]
+from = "/best-hvac-cumberland-ri/"
+to = "/service-areas/cumberland/"
+status = 301
+
+[[redirects]]
+from = "/best-hvac-woonsocket-ri"
+to = "/service-areas/woonsocket/"
+status = 301
+
+[[redirects]]
+from = "/best-hvac-woonsocket-ri/"
+to = "/service-areas/woonsocket/"
+status = 301
+
+[[redirects]]
+from = "/lincoln-ac-repair"
+to = "/services/ac-repair/"
+status = 301
+
+[[redirects]]
+from = "/lincoln-ac-repair/"
+to = "/services/ac-repair/"
+status = 301
+
+[[redirects]]
+from = "/east-providence-ac-repair"
+to = "/services/ac-repair/"
+status = 301
+
+[[redirects]]
+from = "/east-providence-ac-repair/"
+to = "/services/ac-repair/"
+status = 301
+
+[[redirects]]
+from = "/smithfield-boiler-repair"
+to = "/services/boiler-repair-replacement/"
+status = 301
+
+[[redirects]]
+from = "/smithfield-boiler-repair/"
+to = "/services/boiler-repair-replacement/"
+status = 301
+
+[[redirects]]
+from = "/north-providence-furnace-replacement"
+to = "/services/furnace-replacement/"
+status = 301
+
+[[redirects]]
+from = "/north-providence-furnace-replacement/"
+to = "/services/furnace-replacement/"
+status = 301
+
+[[redirects]]
+from = "/heat-pump-installer-cranston-ri"
+to = "/services/heat-pump-installation/"
+status = 301
+
+[[redirects]]
+from = "/heat-pump-installer-cranston-ri/"
+to = "/services/heat-pump-installation/"
+status = 301
+
+[[redirects]]
+from = "/north-smithfield-heat-pump-installation"
+to = "/services/heat-pump-installation/"
+status = 301
+
+[[redirects]]
+from = "/north-smithfield-heat-pump-installation/"
+to = "/services/heat-pump-installation/"
+status = 301
+
+[[redirects]]
+from = "/clean-heat-ri-rebate-pawtucket"
+to = "/services/heat-pump-installation/"
+status = 301
+
+[[redirects]]
+from = "/clean-heat-ri-rebate-pawtucket/"
+to = "/services/heat-pump-installation/"
+status = 301
+
+[[redirects]]
+from = "/central-falls-hvac-rebate-2026"
+to = "/services/heat-pump-installation/"
+status = 301
+
+[[redirects]]
+from = "/central-falls-hvac-rebate-2026/"
+to = "/services/heat-pump-installation/"
+status = 301
+
+[[redirects]]
+from = "/providence-summer-ac-emergency"
+to = "/emergency/"
+status = 301
+
+[[redirects]]
+from = "/providence-summer-ac-emergency/"
+to = "/emergency/"
+status = 301
+
+[[redirects]]
+from = "/cranston-summer-ac-emergency"
+to = "/emergency/"
+status = 301
+
+[[redirects]]
+from = "/cranston-summer-ac-emergency/"
+to = "/emergency/"
+status = 301
+
+[[redirects]]
+from = "/is-your-furnace-ready-hvac-repair-in-cranston-ri-what-to-look-for-in-2026"
+to = "/services/heating-repair/"
+status = 301
+
+[[redirects]]
+from = "/is-your-furnace-ready-hvac-repair-in-cranston-ri-what-to-look-for-in-2026/"
+to = "/services/heating-repair/"
+status = 301
