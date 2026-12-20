@@ -14,8 +14,11 @@ export function wireQuoteForm(form: HTMLFormElement) {
     e.preventDefault();
     if (pending) return;
     pending = true;
+    let attribution = {};
+    try { attribution = (window as any).horizonAttribution?.getFields() ?? {}; } catch { /* Attribution must not block a lead. */ }
     const payload = {
       ...Object.fromEntries(new FormData(form).entries()),
+      ...attribution,
       pageUrl: window.location.href,
     };
 
