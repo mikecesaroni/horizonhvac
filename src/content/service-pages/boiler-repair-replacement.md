@@ -51,7 +51,7 @@ There is no single age at which a boiler has to be replaced. We look at its cond
 - **Local and family-owned**
 - **Licensed and insured in Rhode Island.** Rhode Island licenses individual technicians, so ask us which licensed person is responsible for your job and look them up at [dlt.ri.gov](https://dlt.ri.gov).
 - **Honest answers.** We tell you when a repair is the better value
-- **Easy to reach.** Call 401-425-9879. We're open daily from 7 AM to 8 PM, and no-heat calls are handled ahead of routine work.
+- **Easy to reach.** Call 401-425-9879. Open 24 hours. No-heat calls are handled ahead of routine work.
 
 ## Where we work
 

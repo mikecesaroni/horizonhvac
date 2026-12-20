@@ -17,7 +17,7 @@ export const services: Service[] = [
   {
     slug: "emergency-service",
     name: "HVAC Emergencies",
-    summary: "Fast emergency HVAC service.",
+    summary: "Open 24 hours for emergency HVAC service.",
     description:
       "Heating or cooling crisis? Horizon HVAC provides true emergency service, showing up promptly with solutions that protect your home and peace of mind.",
     featured: true,
@@ -39,8 +39,8 @@ export const services: Service[] = [
     ],
     faqs: [
       {
-        q: "What should I do if my heat or AC fails outside business hours?",
-        a: "Call 401-425-9879 and leave the details. Emergency calls are prioritized ahead of routine work, and we will tell you honestly how quickly we can get a technician to you rather than leaving you guessing.",
+        q: "Do you answer emergency calls 24 hours a day?",
+        a: "Yes. Open 24 hours. Call 401-425-9879 and tell our team what is happening. Emergency calls are prioritized ahead of routine work, and we will tell you honestly how quickly we can get a technician to you.",
       },
       {
         q: "How fast can a technician get to my home?",
