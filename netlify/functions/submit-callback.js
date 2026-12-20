@@ -2,6 +2,7 @@
 // An optional dedicated override supports isolated tests or a future workflow move;
 // never substitute the unrelated main quote-form webhook.
 import { getSourceLabel } from "./lib/source.js";
+import { leadAttribution } from "./lib/attribution.js";
 
 export const LEGACY_CALLBACK_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/uS1bbLDZy37ILm4TvVf0/webhook-trigger/afbc9abe-a07a-4229-a0c8-86783344de2d";
 
@@ -96,6 +97,7 @@ export async function handleCallback(req, {
     source: getSourceLabel(pageUrl),
     sourcePage: pageUrl,
     submittedAt: new Date().toISOString(),
+    ...leadAttribution(payload, pageUrl, req.url),
   };
 
   const controller = new AbortController();

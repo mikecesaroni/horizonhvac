@@ -38,6 +38,9 @@
           throw new Error("Invalid callback destination");
         }
         var payload = Object.fromEntries(new FormData(form).entries());
+        try {
+          if (window.horizonAttribution) Object.assign(payload, window.horizonAttribution.getFields());
+        } catch (_) { /* Attribution must not block a callback request. */ }
         payload.pageUrl = window.location.href;
         var response = await fetch(endpoint.href, {
           method: "POST",

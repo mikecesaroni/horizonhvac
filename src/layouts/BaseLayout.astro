@@ -65,6 +65,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta name="twitter:image" content={ogImageURL} />
 
     <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+    <script is:inline type="module" src="/horizon-attribution.js?v=1"></script>
     <!-- Shared Google tag + conversion tracking. IDs live in public/horizon-tracking.js -->
     <script is:inline src="/horizon-tracking.js?v=4"></script>
     <slot name="head" />
