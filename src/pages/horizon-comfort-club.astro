@@ -9,8 +9,7 @@ import { phoneDisplay, phoneTel } from "../data/business";
 // Canonical page for the Horizon Comfort Club. /maintenance-plans/ redirects here.
 
 const metaTitle = "Horizon Comfort Club | Horizon HVAC";
-const metaDescription =
-  "Horizon Comfort Club is $450 a year or $39 a month and covers up to 4 systems in your home. Save $18 when you pay for the year upfront. Includes 2 visits a year, VIP priority scheduling, and 15% off repair labor and parts.";
+const metaDescription = `Horizon Comfort Club is ${horizonComfortClub.annualPrice} a year or ${horizonComfortClub.monthlyPrice} a month and covers up to 4 systems in your home. ${horizonComfortClub.upfrontSavings}. Includes 2 visits a year, VIP priority scheduling, and 15% off repair labor and parts.`;
 
 const included = horizonComfortClub.benefits.join("; ");
 
