@@ -15,9 +15,9 @@ export const googleReviewsUrl = "https://www.google.com/maps?cid=903508903793643
 // action, never behind "read our reviews".
 export const googleWriteReviewUrl = "https://g.page/r/CS8ROiycFWN9EAE/review";
 
-// Confirmed by Mike on Dec 4, 2026. Keep this as a range, not a precise count,
-// so the site does not go stale or disagree with Google.
-export const googleReviewSummary = "200+ Google reviews · 4.8★";
+// Keep this as a range, not a precise count, so the site does not go stale
+// or disagree with Google. Shown on trust badges, the top bar, and landing pages.
+export const googleReviewSummary = "300+ 5-star reviews · 4.9★";
 
 export const phoneDisplay = "401-425-9879";
 export const phoneTel = "tel:+14014259879";
