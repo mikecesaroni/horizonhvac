@@ -30,7 +30,7 @@ ${serviceLines}
 ## Key pages
 
 - [Emergency HVAC service](${SITE}/emergency/): no-heat and no-cool response, what counts as an emergency, and what to do while you wait.
-- [Horizon Comfort Club](${SITE}/horizon-comfort-club/): ${horizonComfortClub.annualPrice} a year or ${horizonComfortClub.monthlyPrice} a month. ${horizonComfortClub.upfrontSavings}. Covers up to 4 systems in your home, with 2 visits a year (spring and fall tune-ups), 15% off repair labor and parts, and VIP priority scheduling.
+- [Horizon Comfort Club](${SITE}/horizon-comfort-club/): ${horizonComfortClub.overview} Membership continues until canceled. Includes 2 visits per year (annual HVAC maintenance tune-ups, spring and fall), 15% discount on repair labor and parts, and VIP priority service scheduling.
 - [Licensing and credentials](${SITE}/credentials/): License and registration numbers, insurance, and independent lookup tools to verify them.
 - [Service areas](${SITE}/service-areas/): Town-by-town coverage across Rhode Island.
 - [Financing options](${SITE}/financing/)
