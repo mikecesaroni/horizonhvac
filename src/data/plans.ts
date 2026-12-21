@@ -3,17 +3,19 @@
 
 export const horizonComfortClub = {
   name: "Horizon Comfort Club",
-  /** Lead price. Paying for the year upfront is the better deal. */
-  annualPrice: "$450",
-  annualAmount: "450",
-  /** Monthly billing of the same membership. Shown as the alternative. */
-  monthlyPrice: "$39",
-  monthlyAmount: "39",
-  /** $39 × 12 = $468, which is $18 more than $450 for the year. */
-  upfrontSavings: "Save $18 when you pay for the year upfront",
-  coverage: "Covers up to 4 systems in your home",
+  annualPrice: "$500",
+  annualAmount: "500",
+  monthlyPrice: "$41.67",
+  monthlyAmount: "41.67",
+  visits: "2 visits per year",
+  duration: "Continues until canceled",
+  monthlyCostLabel: "plan cost every month",
+  discount: "15% discount on jobs",
+  coverage: "covers up to 4 HVAC systems in your home",
+  overview:
+    "Horizon Comfort Club — covers up to 4 HVAC systems in your home. $500 per year or $41.67 per month.",
   benefits: [
-    "2 visits a year: spring and fall HVAC maintenance tune-ups",
+    "Annual HVAC maintenance tune-ups, spring and fall",
     "15% discount on repair labor and parts",
     "First diagnostic or service call free per membership year, on the covered system",
     "Additional diagnostic or service calls: $139 each",
