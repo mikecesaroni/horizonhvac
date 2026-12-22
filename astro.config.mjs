@@ -19,6 +19,8 @@ export default defineConfig({
         !page.includes('/free-estimate') &&
         !page.includes('/welcome') &&
         !page.includes('/black-friday') &&
+        !page.includes('/500-off-new-installs') &&
+        !page.includes('/repair-landing') &&
         !page.includes('/why-horizon'),
     }),
   ],

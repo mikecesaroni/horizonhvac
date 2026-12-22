@@ -6,6 +6,7 @@ import HorizonDivider from "../components/HorizonDivider.astro";
 import QuoteFormModal from "../components/QuoteFormModal.astro";
 import { businessSchema } from "../data/business";
 import logo from "../assets/brand/logo.png";
+import logoKnockout from "../assets/brand/logo-knockout.png";
 import "../styles/global.css";
 
 interface Props {
@@ -19,6 +20,9 @@ interface Props {
   /** Strips the full nav/footer down to just a logo + phone number, no links off the page.
    * For campaign landing pages (e.g. Meta Ads) where every exit point hurts conversion. */
   minimal?: boolean;
+  /** Larger white knockout logo for conversion landing pages, so the mark stays readable
+   * on a phone against the green header. */
+  contrastLogo?: boolean;
 }
 
 const {
@@ -29,6 +33,7 @@ const {
   ogImage = "/horizon-hvac-og.jpg",
   noindex = false,
   minimal = false,
+  contrastLogo = false,
 } = Astro.props;
 
 const pageTitle = fullTitle ?? `${title} | Horizon HVAC`;
@@ -72,9 +77,20 @@ const ogImageURL = new URL(ogImage, Astro.site);
   </head>
   <body class:list={["bg-white text-brand-ink", minimal && "flex min-h-screen flex-col"]}>
     {minimal ? (
-      <header class="shrink-0 bg-brand-green py-1.5 sm:py-2">
-        <div class="mx-auto flex max-w-4xl items-center justify-between px-4">
-          <Image src={logo} alt="Horizon HVAC" width={400} height={267} loading="eager" class="h-9 w-auto sm:h-12" />
+      <header class:list={["shrink-0 bg-brand-green", contrastLogo ? "py-2.5 sm:py-3" : "py-1.5 sm:py-2"]}>
+        <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4">
+          {contrastLogo ? (
+            <Image
+              src={logoKnockout}
+              alt="Horizon HVAC"
+              width={400}
+              height={267}
+              loading="eager"
+              class="h-16 w-auto drop-shadow-[0_0_12px_rgba(255,255,255,0.7)] sm:h-20"
+            />
+          ) : (
+            <Image src={logo} alt="Horizon HVAC" width={400} height={267} loading="eager" class="h-9 w-auto sm:h-12" />
+          )}
           <a
             href="tel:14014259879"
             class="rounded-full bg-brand-gold px-3.5 py-1.5 text-xs font-bold text-brand-ink shadow-lg hover:opacity-90 sm:px-5 sm:py-2 sm:text-sm"
