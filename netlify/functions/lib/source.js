@@ -6,6 +6,8 @@ export function getSourceLabel(pageUrl) {
     if (path === "/free-estimate-email") return "Email Landing Page";
     if (path === "/free-estimate") return "Meta Landing Page";
     if (path === "/black-friday") return "Black Friday Landing Page";
+    if (path === "/500-off-new-installs") return "$500 Off New Installs Landing Page";
+    if (path === "/repair-landing") return "HVAC Repair Landing Page";
     if (path === "/careers") return "Job Application";
     return "Website";
   } catch {
