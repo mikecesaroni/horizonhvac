@@ -36,6 +36,7 @@ export const navItems: NavItem[] = [
   { label: "Horizon Comfort Club", href: "/horizon-comfort-club/" },
   { label: "Blogs", href: "/blog/" },
   { label: "Careers", href: "/careers/" },
+  { label: "Shop", href: "/shop/" },
   { label: "Contact", href: "/contact/" },
   { label: "Emergency Service", href: "/emergency/" },
 ];

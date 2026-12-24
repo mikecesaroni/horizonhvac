@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="title desc">
+  <title id="title">Horizon Heavyweight Sweatsuit Set</title>
+  <desc id="desc">Styled placeholder for the Horizon hoodie and jogger set. Final product photo coming soon.</desc>
+  <rect width="800" height="560" fill="#eef4ef"/>
+  <rect x="36" y="36" width="728" height="488" rx="28" fill="#f7faf7" stroke="#1d5c32" stroke-opacity="0.12" stroke-width="2"/>
+  <text x="400" y="86" text-anchor="middle" fill="#1d5c32" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="3">SWEATSUIT SET</text>
+  <text x="400" y="118" text-anchor="middle" fill="#143f22" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="800">Hoodie + Joggers</text>
+
+  <!-- Hoodie -->
+  <g transform="translate(168 150)">
+    <path d="M78 28c8-22 28-36 52-36s44 14 52 36l28 18-18 28-16-8v168H54V66L38 74 20 46z" fill="#1d5c32"/>
+    <path d="M104 28c6-16 20-26 36-26s30 10 36 26c-8 18-22 28-36 28s-28-10-36-28z" fill="#143f22"/>
+    <path d="M118 78h44" stroke="#d8b165" stroke-width="4" stroke-linecap="round"/>
+    <text x="140" y="128" text-anchor="middle" fill="#ffffff" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="1.5">HORIZON</text>
+    <path d="M108 138c10 8 22 12 32 12s22-4 32-12" fill="none" stroke="#d8b165" stroke-width="3" stroke-linecap="round"/>
+    <rect x="86" y="168" width="108" height="42" rx="8" fill="#143f22"/>
+  </g>
+
+  <!-- Joggers -->
+  <g transform="translate(430 168)">
+    <path d="M48 18h104l10 28-18 8 8 168H96L88 86 70 78z" fill="#143f22"/>
+    <path d="M70 18h60v22H70z" fill="#1d5c32"/>
+    <path d="M100 46v176" stroke="#1d5c32" stroke-width="3"/>
+    <path d="M78 214h28M118 214h28" stroke="#d8b165" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <text x="400" y="500" text-anchor="middle" fill="#1d5c32" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Product photo coming soon</text>
+</svg>
