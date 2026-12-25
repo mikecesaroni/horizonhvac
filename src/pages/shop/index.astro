@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import { phoneDisplay, phoneTel } from "../../data/business";
 import {
-  buildCheckoutHref,
+  checkoutHref,
   formatShopPrice,
   shopCategories,
   shopProducts,
@@ -15,7 +15,7 @@ const filterPills = [{ id: "all", label: "All" }, ...shopCategories];
 <BaseLayout
   title="Shop"
   fullTitle="Shop Horizon Heating and Cooling Merch | Rhode Island"
-  description="Shop Horizon Heating and Cooling merch: sweatsuits, hoodies, tees, polos, and beanies. Secure checkout ships direct."
+  description="Shop Horizon Heating and Cooling merch: sweatsuits, hoodies, tees, polos, and beanies. Secure Stripe checkout ships direct."
 >
   <PageHero
     eyebrow="Horizon Merch"
@@ -27,10 +27,7 @@ const filterPills = [{ id: "all", label: "All" }, ...shopCategories];
   <section class="mx-auto max-w-6xl px-4 py-12 sm:py-16" data-shop>
     <p class="mx-auto max-w-2xl text-center text-brand-ink/75">
       Wear the crew. Horizon Heating and Cooling merch for customers, techs, and Rhode Island fans.
-      Pick a size, then check out when payment links go live.
-    </p>
-    <p class="mx-auto mt-3 max-w-2xl text-center text-sm text-brand-ink/55">
-      Prices shown are starter estimates pending confirmation.
+      Pick your item and check out securely via Stripe. Select your size at checkout.
     </p>
 
     <div
@@ -57,16 +54,17 @@ const filterPills = [{ id: "all", label: "All" }, ...shopCategories];
 
     <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {shopProducts.map((product) => {
-        const defaultSize = product.sizes[0] ?? "";
-        const checkoutHref = buildCheckoutHref(product.checkoutUrl, defaultSize);
-        const checkoutReady = Boolean(product.checkoutUrl.trim());
+        const href = checkoutHref(product.checkoutUrl);
+        const checkoutReady = Boolean(href);
+        const sizeLabel =
+          product.sizes.length === 1
+            ? product.sizes[0]
+            : `${product.sizes[0]}–${product.sizes[product.sizes.length - 1]}`;
         return (
           <article
             class="flex flex-col overflow-hidden rounded-2xl border border-brand-green/10 bg-white shadow-sm"
             data-shop-card
             data-category={product.category}
-            data-checkout-url={product.checkoutUrl}
-            data-default-size={defaultSize}
           >
             <div class="flex aspect-[10/7] items-center justify-center bg-[#eef4ef]">
               {product.image ? (
@@ -97,33 +95,16 @@ const filterPills = [{ id: "all", label: "All" }, ...shopCategories];
               <h2 class="mt-1 text-xl font-extrabold text-brand-ink">{product.name}</h2>
               <p class="mt-2 text-sm leading-relaxed text-brand-ink/70">{product.description}</p>
               <p class="mt-4 text-2xl font-extrabold text-brand-green">{formatShopPrice(product.price)}</p>
-
-              <fieldset class="mt-4">
-                <legend class="text-xs font-semibold uppercase tracking-wide text-brand-ink/60">Size</legend>
-                <div class="mt-2 flex flex-wrap gap-2">
-                  {product.sizes.map((size, sizeIndex) => (
-                    <button
-                      type="button"
-                      data-size={size}
-                      aria-pressed={sizeIndex === 0 ? "true" : "false"}
-                      class:list={[
-                        "min-w-11 rounded-full border px-3 py-1.5 text-sm font-semibold transition",
-                        sizeIndex === 0
-                          ? "border-brand-green bg-brand-green text-white"
-                          : "border-brand-green/20 bg-white text-brand-ink hover:border-brand-green",
-                      ]}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
+              <p class="mt-3 text-sm text-brand-ink/70">
+                {product.sizes.length === 1 ? "Size" : "Sizes"}: {sizeLabel}
+                {product.sizes.length > 1 ? ". Choose your size at checkout." : ""}
+              </p>
 
               <div class="mt-5">
                 {checkoutReady ? (
                   <a
                     data-buy
-                    href={checkoutHref}
+                    href={href}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-flex w-full items-center justify-center rounded-full bg-brand-gold px-5 py-3 text-center font-bold text-brand-ink shadow-md hover:opacity-90"
@@ -157,7 +138,7 @@ const filterPills = [{ id: "all", label: "All" }, ...shopCategories];
     <div class="mx-auto max-w-3xl px-4 py-12 text-center">
       <h2 class="text-2xl font-extrabold text-brand-ink">Secure checkout and shipping</h2>
       <p class="mt-3 text-brand-ink/75">
-        Checkout is handled on a secure payment page. Payment goes directly to Horizon Heating and Cooling,
+        Checkout is handled securely by Stripe. Payment goes directly to Horizon Heating and Cooling,
         and orders ship straight to you.
       </p>
       <p class="mt-3 text-brand-ink/75">
