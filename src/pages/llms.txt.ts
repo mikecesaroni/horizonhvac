@@ -36,6 +36,7 @@ ${serviceLines}
 - [Financing options](${SITE}/financing/)
 - [About Horizon HVAC](${SITE}/about/)
 - [Contact and free estimate](${SITE}/contact/)
+- [Shop Horizon merch](${SITE}/shop/): sweatsuits, hoodies, shirts, polos, and beanies from Horizon Heating and Cooling.
 - [Blog and homeowner guides](${SITE}/blog/)
 
 ## Towns served
