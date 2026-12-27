@@ -26,6 +26,12 @@ Horizon HVAC services heating and cooling systems for Cumberland homeowners. Cal
 
 In parts of town where natural gas isn't available, homes often heat with oil or propane. Homeowners in these areas are also asking about heat pumps, either to replace an older system or to cut back on the fuel they use. If gas is available at your address, a conversion may be an option, and we can go over the equipment side of that. We explain your options, go over the price for each one, and let you decide. If you have a heat pump or mini-split that has stopped working, we service those too, including ones we didn't install.
 
+## Can I cool the upstairs and keep my oil heat?
+
+Yes. Say your first floor stays comfortable but the upstairs bedrooms get hot every summer. If those rooms have radiators and no ducts, a [ductless mini-split](/services/ductless-mini-splits/) can cool them while you keep your oil boiler for winter.
+
+For a Cumberland [heat pump estimate](/services/heat-pump-installation/), show us which rooms get hot and which bedroom doors stay closed at night. That helps us compare a single unit in the hallway with separate units in the bedrooms. If cutting oil use is also a goal, a recent fuel bill gives us a starting point.
+
 ## What we do in Cumberland
 
 - Boiler and furnace repair
