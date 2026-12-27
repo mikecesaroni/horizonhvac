@@ -27,6 +27,12 @@ Horizon HVAC services heating and cooling for Lincoln homeowners. Call [401-425-
 
 In older Lincoln neighborhoods, boilers and radiators are common, along with forced-air furnaces in homes built or updated later. Some homeowners heat with oil and others with gas, depending on what's available on their street. If you heat with oil and gas is available, a conversion may be worth discussing, and some choose a heat pump instead. We lay out the options and the equipment costs before you decide, and we tell you when repair is the better value. For cooling, central air works well in homes with good ductwork, and ductless systems suit older homes and additions.
 
+## Is the whole house cold, or just one floor?
+
+If the downstairs radiators are warm but the upstairs is cold, tell us which rooms still have heat when you call for [boiler repair](/services/boiler-repair-replacement/). In a two-family home in Manville or Saylesville, it also helps to know whether both apartments share a boiler. If you're unsure, we'll check when we get there.
+
+If the entire house has lost heat, mention that first so we can prioritize your [no-heat call](/services/emergency-service/).
+
 ## What we do in Lincoln
 
 - Furnace and boiler repair
