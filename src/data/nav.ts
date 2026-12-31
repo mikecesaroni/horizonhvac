@@ -1,4 +1,4 @@
-import { services } from "./services";
+import { services, serviceHref } from "./services";
 
 export type NavItem = {
   label: string;
@@ -17,6 +17,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "About Us", href: "/about/" },
       { label: "Licensing & Credentials", href: "/credentials/" },
+      { label: "FAQ", href: "/frequently-asked-questions/" },
     ],
   },
   {
@@ -24,7 +25,8 @@ export const navItems: NavItem[] = [
     href: "/services/",
     children: [
       { label: "All Services", href: "/services/" },
-      ...services.map((s) => ({ label: s.name, href: `/services/${s.slug}/` })),
+      ...services.map((s) => ({ label: s.name, href: serviceHref(s) })),
+      { label: "RI Heat Pump Rebates", href: "/rhode-island-heat-pump-rebates/" },
     ],
   },
   { label: "Financing", href: "/financing/" },

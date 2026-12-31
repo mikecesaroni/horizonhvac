@@ -1,12 +1,9 @@
-// Single source of truth for the real Google Business Profile listing.
+// Single source of truth for Horizon HVAC NAP, contact details, and schema.
 //
 // Two Google URLs, because they do different things:
 //
 //   googleReviewsUrl    , opens Horizon's Google profile. Use behind "read our reviews".
 //   googleWriteReviewUrl, opens the write-a-review dialog. Use behind "review us".
-//
-// The profile link is the short Maps CID form. No street address is published:
-// Horizon is a service-area business until the move to Lincoln is public.
 
 export const googleReviewsUrl = "https://www.google.com/maps?cid=9035089037936431407";
 
@@ -19,24 +16,81 @@ export const googleWriteReviewUrl = "https://g.page/r/CS8ROiycFWN9EAE/review";
 // or disagree with Google. Shown on trust badges, the top bar, and landing pages.
 export const googleReviewSummary = "300+ 5-star reviews · 4.9★";
 
+export const businessName = "Horizon HVAC";
+export const legalName = "Horizon HVAC LLC";
+export const ownerName = "Mike Cesaroni";
+export const ownerTitle = "President & Owner";
+
 export const phoneDisplay = "401-425-9879";
 export const phoneTel = "tel:+14014259879";
+export const emailDisplay = "info@horizoncomfort.com";
+export const emailMailto = "mailto:info@horizoncomfort.com";
 
-// Site-wide LocalBusiness / HVACBusiness block. No street address, no priceRange,
-// and no review counts (they go stale). TikTok is omitted until Mike sends a URL.
+export const streetAddress = "26 Albion Rd, Unit 201";
+export const addressLocality = "Lincoln";
+export const addressRegion = "RI";
+export const postalCode = "02865";
+export const addressCountry = "US";
+export const addressDisplay = "26 Albion Rd, Unit 201, Lincoln, RI 02865";
+
+// OpenStreetMap Nominatim result for 26 Albion Road, Lincoln, RI 02865.
+export const geoLatitude = 41.9485062;
+export const geoLongitude = -71.4652517;
+
+export const rhodeIslandLicenseNumber = "00007430";
+export const rhodeIslandLicenseDisplay = `Rhode Island License #${rhodeIslandLicenseNumber}`;
+
+export const siteUrl = "https://horizoncomfort.com";
+
+// Site-wide HVACBusiness block. No Review or AggregateRating markup for our own reviews.
+// TikTok, YouTube, and podcast URLs are omitted because none are referenced in this repo.
 export const businessSchema = {
   "@context": "https://schema.org",
   "@type": "HVACBusiness",
   "@id": "https://horizoncomfort.com/#business",
-  name: "Horizon HVAC",
+  name: businessName,
+  legalName,
   url: "https://horizoncomfort.com/",
   telephone: "+1-401-425-9879",
+  email: emailDisplay,
   image: "https://horizoncomfort.com/horizon-hvac-og.jpg",
   description:
     "Heating and cooling repair, installation and maintenance for homeowners across all of Rhode Island: furnaces, boilers, heat pumps, ductless mini-splits and central air.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress,
+    addressLocality,
+    addressRegion,
+    postalCode,
+    addressCountry,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: geoLatitude,
+    longitude: geoLongitude,
+  },
   areaServed: {
     "@type": "State",
     name: "Rhode Island",
+  },
+  founder: {
+    "@type": "Person",
+    "@id": "https://horizoncomfort.com/about/#michael-cesaroni",
+    name: ownerName,
+    alternateName: "Michael Cesaroni",
+    jobTitle: ownerTitle,
+  },
+  employee: {
+    "@type": "Person",
+    "@id": "https://horizoncomfort.com/about/#michael-cesaroni",
+    name: ownerName,
+    jobTitle: ownerTitle,
+  },
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    credentialCategory: "license",
+    name: "Rhode Island License",
+    identifier: rhodeIslandLicenseNumber,
   },
   openingHoursSpecification: [
     {

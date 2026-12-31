@@ -1,7 +1,7 @@
 ---
 title: "Furnace Keeps Shutting Off After a Few Minutes: What Short-Cycling Means"
 seoTitle: "Furnace Short-Cycling: Why It Shuts Off | Horizon HVAC"
-description: "A furnace that starts, runs briefly, then quits is short-cycling. Two causes you can fix yourself, several you should not touch, and the one that is a genuine safety issue."
+description: "A furnace that starts, runs briefly, then quits is short-cycling. Causes you can check yourself, and the ones that need a technician."
 pubDate: 2026-08-28
 faqs:
   - q: "Why does my furnace keep shutting off after a few minutes?"

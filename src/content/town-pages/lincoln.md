@@ -16,7 +16,7 @@ faqs:
     a: We look at its condition, repair history and safety, and show you both options side by side so the decision is easy to compare.
   - q: Do you install heat pumps in Lincoln?
     a: >-
-      Yes. We install ductless and ducted heat pumps. Clean Heat RI's expanded program is expected to launch Dec 21, 2026, and Clean Heat RI decides who qualifies. If you qualify, the published amounts are: low income (household income below 80% of area median income, pre-approval required) is 100% of the heat pump system and install cost, up to $16,000; moderate income (below 150% of area median income) is 60% up to $16,000 for installs on or after Dec 21, 2026. Heat pump water heaters are $2,500 per unit. The lifetime cap is $18,500 per address. Incentives apply only to the eligible heat pump portion of the job. Some moderate-income Aquidneck Island gas customers and Narragansett tribal members are listed at 100% up to $16,000. See our heat pump installation page, https://cleanheatri.com/expanded-program-incentives/, and https://cleanheatri.com/expanded-program-eligibility/.
+      Yes. We install ductless and ducted heat pumps. Clean Heat RI decides who qualifies for a rebate. See our Rhode Island heat pump rebates guide and confirm current amounts on cleanheatri.com.
 ---
 
 Lincoln is a town of villages, including Lonsdale, Saylesville, Manville and Albion, and its housing reflects that. Older mill-village homes and two-families are mixed with ranches, capes and newer subdivisions, and the heating systems range just as widely.
@@ -31,7 +31,7 @@ In older Lincoln neighborhoods, boilers and radiators are common, along with for
 
 If the downstairs radiators are warm but the upstairs is cold, tell us which rooms still have heat when you call for [boiler repair](/services/boiler-repair-replacement/). In a two-family home in Manville or Saylesville, it also helps to know whether both apartments share a boiler. If you're unsure, we'll check when we get there.
 
-If the entire house has lost heat, mention that first so we can prioritize your [no-heat call](/services/emergency-service/).
+If the entire house has lost heat, mention that first so we can prioritize your [no-heat call](/emergency/).
 
 ## What we do in Lincoln
 

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
-import { services } from "../../data/services";
+import { services, serviceHref } from "../../data/services";
 ---
 
 <BaseLayout
@@ -18,7 +18,7 @@ import { services } from "../../data/services";
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {services.map((service) => (
         <a
-          href={`/services/${service.slug}/`}
+          href={serviceHref(service)}
           class="rounded-xl border border-brand-green/10 p-6 hover:shadow-md transition-shadow"
         >
           <h2 class="text-xl font-bold text-brand-ink">{service.name}</h2>

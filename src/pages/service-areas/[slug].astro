@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import FaqSection from "../../components/FaqSection.astro";
 import { serviceAreas } from "../../data/serviceAreas";
-import { services } from "../../data/services";
+import { services, serviceHref } from "../../data/services";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
@@ -135,7 +135,7 @@ const serviceSchema = {
     <div class="mt-6 grid gap-4 sm:grid-cols-2">
       {services.map((service) => (
         <a
-          href={`/services/${service.slug}/`}
+          href={serviceHref(service)}
           class="rounded-xl border border-brand-green/10 p-5 hover:shadow-md transition-shadow"
         >
           <h3 class="font-bold text-brand-ink">{service.name}</h3>

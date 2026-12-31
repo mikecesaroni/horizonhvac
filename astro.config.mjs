@@ -17,11 +17,12 @@ export default defineConfig({
       // not sending search engines a mixed signal.
       filter: (page) =>
         !page.includes('/free-estimate') &&
-        !page.includes('/welcome') &&
+        !page.endsWith('/welcome/') &&
         !page.includes('/black-friday') &&
         !page.includes('/500-off-new-installs') &&
         !page.includes('/repair-landing') &&
-        !page.includes('/why-horizon'),
+        !page.includes('/why-horizon') &&
+        !page.includes('/services/emergency-service'),
     }),
   ],
   vite: {

@@ -11,11 +11,18 @@ export type Service = {
   signs: string[];
   whatWeDo: string[];
   faqs: { q: string; a: string }[];
+  /** Canonical public URL. Emergency service lives at /emergency/. */
+  href?: string;
 };
+
+export function serviceHref(service: Service) {
+  return service.href ?? `/services/${service.slug}/`;
+}
 
 export const services: Service[] = [
   {
     slug: "emergency-service",
+    href: "/emergency/",
     name: "HVAC Emergencies",
     summary: "Open 24 hours for emergency HVAC service.",
     description:
@@ -58,7 +65,7 @@ export const services: Service[] = [
     heading: "Heating & Furnace Repair in Rhode Island",
     summary: "Furnace and heating system repair.",
     description:
-      "Furnace blowing cold air, short cycling, or refusing to start? Horizon HVAC diagnoses and repairs gas, oil, and electric heating systems across Rhode Island. We explain the fault and your repair options before work begins.",
+      "If your furnace is blowing cold air, short-cycling, or will not start, Horizon HVAC can diagnose and repair it. We work on gas, oil, and electric heating systems across Rhode Island and explain the fault before work begins.",
     featured: true,
     metaTitle: "Heating & Furnace Repair in Rhode Island | Horizon HVAC",
     metaDescription:
@@ -122,7 +129,7 @@ export const services: Service[] = [
     name: "AC Repair",
     summary: "Fast, reliable air conditioning repair.",
     description:
-      "Hot house? Horizon HVAC delivers fast, reliable AC repair to keep your family cool, comfortable, and confident you've chosen the right team.",
+      "If your air conditioner is blowing warm air, leaking, or not cooling, Horizon HVAC can diagnose and repair it. We work on central air and ductless systems across Rhode Island and give you the repair price before work starts.",
     featured: true,
     metaTitle: "Air Conditioning Repair in Rhode Island | Horizon HVAC",
     metaDescription:
@@ -225,7 +232,7 @@ export const services: Service[] = [
     summary: "Ductless mini-split and heat pump installation & repair.",
     description:
       "Need a mini-split installed, repaired, or serviced? Horizon HVAC works on ductless systems across Rhode Island, including systems we did not install. We help you plan single-zone or multi-zone comfort for homes without ductwork.",
-    metaTitle: "Ductless Mini-Split Installation & Repair in RI | Horizon HVAC",
+    metaTitle: "Ductless Mini-Split Install & Repair in RI | Horizon HVAC",
     metaDescription:
       "Ductless mini-split installation, repair and service in Rhode Island. Single-zone and multi-zone options for your home. Call Horizon HVAC at 401-425-9879.",
     signs: [
@@ -253,7 +260,7 @@ export const services: Service[] = [
       },
       {
         q: "Can I get a rebate on a mini-split in Rhode Island?",
-        a: "Clean Heat RI's expanded program is expected to launch Dec 21, 2026. Clean Heat RI decides who qualifies. If you qualify, the published amounts are: low income (household income below 80% of area median income, pre-approval required) is 100% of the heat pump system and install cost, up to $16,000; moderate income (below 150% of area median income) is 60% up to $16,000 for installs on or after Dec 21, 2026. Heat pump water heaters are $2,500 per unit. The lifetime cap is $18,500 per address. Incentives apply only to the eligible heat pump portion of the job. Some moderate-income Aquidneck Island gas customers and Narragansett tribal members are listed at 100% up to $16,000. See https://cleanheatri.com/expanded-program-incentives/ and https://cleanheatri.com/expanded-program-eligibility/.",
+        a: "Clean Heat RI decides who qualifies. As of December 30, 2026, the previous program had stopped taking new applications on November 30, 2026, and Clean Heat RI's homepage said the expanded program was launching January 11. Confirm current amounts and dates on cleanheatri.com, then see our Rhode Island heat pump rebates guide.",
       },
       {
         q: "Are mini-splits noisy?",

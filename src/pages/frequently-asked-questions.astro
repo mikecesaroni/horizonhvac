@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import FaqSection from "../components/FaqSection.astro";
+import { addressDisplay, phoneDisplay } from "../data/business";
+
+const faqs = [
+  {
+    q: "What areas of Rhode Island does Horizon HVAC serve?",
+    a: "All 39 Rhode Island cities and towns. Call 401-425-9879 for heating, cooling, repair, installation, or emergency service.",
+  },
+  {
+    q: "Where is Horizon HVAC located?",
+    a: `Horizon HVAC is at ${addressDisplay}. We serve homeowners across Rhode Island from that office.`,
+  },
+  {
+    q: "Who owns Horizon HVAC?",
+    a: "Mike Cesaroni is President and Owner of Horizon HVAC.",
+  },
+  {
+    q: "What is Horizon HVAC's Rhode Island license number?",
+    a: "Rhode Island License #00007430. You can also review licensing details and official lookup tools on our credentials page.",
+  },
+  {
+    q: "Do you answer emergency calls 24 hours a day?",
+    a: "Yes. Open 24 hours. Call 401-425-9879. No-heat and no-cool emergencies are prioritized ahead of routine work.",
+  },
+  {
+    q: "Do you repair furnaces, boilers, and air conditioners?",
+    a: "Yes. Horizon HVAC repairs heating and cooling equipment, including furnaces, boilers, central air, heat pumps, and ductless mini-splits.",
+  },
+  {
+    q: "Do you install heat pumps and mini-splits?",
+    a: "Yes. We install ducted and ductless heat pumps, including Mitsubishi Electric mini-splits, and we service systems we did not install.",
+  },
+  {
+    q: "Are there Rhode Island heat pump rebates?",
+    a: "Qualifying heat pump projects may be eligible for Clean Heat RI and Rhode Island Energy incentives. Program rules and amounts change. See our Rhode Island heat pump rebates guide and confirm details on the official program sites.",
+  },
+  {
+    q: "Do you offer financing?",
+    a: "Yes. Horizon HVAC offers financing through Synchrony Financial. Current terms are on the Financing page.",
+  },
+  {
+    q: "How do I get a free estimate?",
+    a: `Call ${phoneDisplay} or request an estimate on the contact page. Free estimates are offered on installation and replacement work.`,
+  },
+];
+---
+
+<BaseLayout
+  title="FAQ"
+  fullTitle="HVAC FAQ for Rhode Island Homes | Horizon HVAC"
+  description="Answers about Horizon HVAC service area, license number, emergency calls, repairs, heat pumps, rebates, and estimates in Rhode Island."
+>
+  <PageHero
+    eyebrow="Straight Answers"
+    title="Frequently Asked Questions"
+    description="Common questions about Horizon HVAC service in Rhode Island."
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "FAQ", href: "/frequently-asked-questions/" },
+    ]}
+  />
+  <section class="mx-auto max-w-3xl px-4 py-12 text-brand-ink/80 leading-relaxed">
+    <p>
+      Horizon HVAC repairs, installs, and maintains heating and cooling systems across Rhode Island.
+      Call <a href="tel:+14014259879" class="font-semibold text-brand-green hover:underline">{phoneDisplay}</a>
+      or read the answers below.
+    </p>
+    <p class="mt-4">
+      Related pages:
+      <a href="/emergency/" class="font-semibold text-brand-green hover:underline">emergency service</a>,
+      <a href="/services/heating-repair/" class="font-semibold text-brand-green hover:underline">heating repair</a>,
+      <a href="/services/ac-repair/" class="font-semibold text-brand-green hover:underline">AC repair</a>,
+      <a href="/rhode-island-heat-pump-rebates/" class="font-semibold text-brand-green hover:underline">heat pump rebates</a>,
+      and
+      <a href="/credentials/" class="font-semibold text-brand-green hover:underline">licensing</a>.
+    </p>
+  </section>
+  <FaqSection faqs={faqs} title="Horizon HVAC: Frequently Asked Questions" />
+</BaseLayout>
