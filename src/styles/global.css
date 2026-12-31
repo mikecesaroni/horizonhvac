@@ -45,7 +45,7 @@ body {
   height: 5.5rem;
   transition: height 300ms ease;
 }
-/* The desktop nav is full once Careers is included. Keep the hero logo
+/* The desktop nav is full once Careers and Shop are included. Keep the hero logo
    a little smaller on laptop widths so the phone button stays on screen. */
 @media (min-width: 1024px) and (max-width: 1279px) {
   #site-header.is-transparent .logo-img {
