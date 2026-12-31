@@ -9,10 +9,12 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 export async function getStaticPaths() {
   const articles = await getCollection("servicePages");
   const byId = new Map(articles.map((article) => [article.id, article]));
-  return services.map((service) => ({
-    params: { slug: service.slug },
-    props: { service, article: byId.get(service.slug) ?? null },
-  }));
+  return services
+    .filter((service) => service.slug !== "emergency-service")
+    .map((service) => ({
+      params: { slug: service.slug },
+      props: { service, article: byId.get(service.slug) ?? null },
+    }));
 }
 
 interface Props {
@@ -32,6 +34,7 @@ const relatedBySlug: Record<string, { href: string; label: string }[]> = {
     { href: "/services/boiler-repair-replacement/", label: "Boiler repair & replacement" },
     { href: "/services/furnace-replacement/", label: "Furnace replacement" },
     { href: "/services/heat-pump-installation/", label: "Heat pump installation" },
+    { href: "/rhode-island-heat-pump-rebates/", label: "Rhode Island heat pump rebates" },
     { href: "/services/oil-to-gas-conversion/", label: "Oil to gas conversion" },
   ],
   installation: [
@@ -42,12 +45,19 @@ const relatedBySlug: Record<string, { href: string; label: string }[]> = {
   ],
   "ductless-mini-splits": [
     { href: "/services/heat-pump-installation/", label: "Ducted and ductless heat pump installation" },
+    { href: "/rhode-island-heat-pump-rebates/", label: "Rhode Island heat pump rebates" },
     { href: "/services/ac-installation/", label: "AC installation" },
     { href: "/services/heating-repair/", label: "Furnace and heating repair" },
   ],
   "ac-repair": [
     { href: "/services/ac-installation/", label: "AC installation" },
     { href: "/services/heat-pump-installation/", label: "Heat pump installation" },
+    { href: "/blog/repair-or-replace-15-year-old-ac/", label: "Repair or replace a 15-year-old AC" },
+  ],
+  "heat-pump-installation": [
+    { href: "/rhode-island-heat-pump-rebates/", label: "Rhode Island heat pump rebates" },
+    { href: "/services/ductless-mini-splits/", label: "Ductless mini-splits" },
+    { href: "/services/furnace-replacement/", label: "Furnace replacement" },
   ],
   "emergency-service": [
     { href: "/services/boiler-repair-replacement/", label: "Boiler repair & replacement" },

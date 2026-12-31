@@ -1,7 +1,7 @@
 ---
 title: "Is It Worth Repairing a 15-Year-Old Air Conditioner, or Should You Replace It?"
 seoTitle: "Repair or Replace a 15-Year-Old AC? | Horizon HVAC"
-description: "A straight framework for the repair-versus-replace decision on an aging AC, including the R-22 refrigerant problem that quietly decides it for a lot of Rhode Island homes."
+description: "How to decide whether to repair or replace a 15-year-old AC, including the R-22 refrigerant issue common in older Rhode Island homes."
 pubDate: 2026-08-28
 faqs:
   - q: "Is it worth repairing a 15-year-old air conditioner?"

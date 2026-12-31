@@ -287,3 +287,273 @@ status = 301
 from = "/is-your-furnace-ready-hvac-repair-in-cranston-ri-what-to-look-for-in-2026/"
 to = "/services/heating-repair/"
 status = 301
+
+
+# Legacy WordPress and old-domain paths that still 404 after the host redirect.
+# Destinations are live pages only. The edge function maps additional town/service
+# patterns; these rules cover the URLs named in the audit and other known slugs.
+
+
+[[redirects]]
+from = "/woonsocket-heat-pump-installation"
+to = "/services/heat-pump-installation/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/woonsocket-heat-pump-installation/"
+to = "/services/heat-pump-installation/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/furnace-air-handlers"
+to = "/services/furnace-replacement/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/furnace-air-handlers/"
+to = "/services/furnace-replacement/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/about-us"
+to = "/about/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/about-us/"
+to = "/about/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/contact-us"
+to = "/contact/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/contact-us/"
+to = "/contact/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/sitemap.xml"
+to = "/sitemap-index.xml"
+status = 301
+force = true
+
+[[redirects]]
+from = "/sitemap.xml/"
+to = "/sitemap-index.xml"
+status = 301
+force = true
+
+[[redirects]]
+from = "/about-horizon-hvac"
+to = "/about/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/about-horizon-hvac/"
+to = "/about/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/about-mike-cesaroni"
+to = "/about/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/about-mike-cesaroni/"
+to = "/about/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/contact-horizon-hvac"
+to = "/contact/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/contact-horizon-hvac/"
+to = "/contact/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/heat-pump-installation"
+to = "/services/heat-pump-installation/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/heat-pump-installation/"
+to = "/services/heat-pump-installation/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/furnace-repair"
+to = "/services/heating-repair/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/furnace-repair/"
+to = "/services/heating-repair/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/boiler-repair"
+to = "/services/boiler-repair-replacement/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/boiler-repair/"
+to = "/services/boiler-repair-replacement/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/boiler-replacement"
+to = "/services/boiler-repair-replacement/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/boiler-replacement/"
+to = "/services/boiler-repair-replacement/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/hvac-installation"
+to = "/services/installation/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/hvac-installation/"
+to = "/services/installation/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/hvac-repair"
+to = "/services/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/hvac-repair/"
+to = "/services/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/hvac-maintenance"
+to = "/horizon-comfort-club/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/hvac-maintenance/"
+to = "/horizon-comfort-club/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/blog/welcome-to-horizon-hvac"
+to = "/blog/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/blog/welcome-to-horizon-hvac/"
+to = "/blog/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/services/emergency-service"
+to = "/emergency/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/services/emergency-service/"
+to = "/emergency/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/ac-repair-vs-replace-rhode-island"
+to = "/blog/repair-or-replace-15-year-old-ac/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/ac-repair-vs-replace-rhode-island/"
+to = "/blog/repair-or-replace-15-year-old-ac/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/rhode-island-heat-pump-rebate-math-2026"
+to = "/rhode-island-heat-pump-rebates/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/rhode-island-heat-pump-rebate-math-2026/"
+to = "/rhode-island-heat-pump-rebates/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/heat-pump-vs-furnace-rhode-island"
+to = "/rhode-island-heat-pump-rebates/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/heat-pump-vs-furnace-rhode-island/"
+to = "/rhode-island-heat-pump-rebates/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/employment-opportunities"
+to = "/careers/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/employment-opportunities/"
+to = "/careers/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/employement-opportunities"
+to = "/careers/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/employement-opportunities/"
+to = "/careers/"
+status = 301
+force = true

@@ -1,7 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
-import { googleReviewsUrl, googleWriteReviewUrl, phoneTel } from "../data/business";
+import {
+  addressDisplay,
+  emailDisplay,
+  emailMailto,
+  googleReviewsUrl,
+  googleWriteReviewUrl,
+  phoneDisplay,
+  phoneTel,
+  rhodeIslandLicenseDisplay,
+} from "../data/business";
 ---
 
 <BaseLayout
@@ -16,7 +25,10 @@ import { googleReviewsUrl, googleWriteReviewUrl, phoneTel } from "../data/busine
     </p>
     <ul class="mx-auto mt-8 max-w-sm space-y-2 text-left text-brand-ink/80">
       <li class="font-bold text-brand-ink">Horizon HVAC</li>
-      <li><a href={phoneTel} class="font-semibold text-brand-green hover:underline">401-425-9879</a></li>
+      <li>{addressDisplay}</li>
+      <li><a href={phoneTel} class="font-semibold text-brand-green hover:underline">{phoneDisplay}</a></li>
+      <li><a href={emailMailto} class="font-semibold text-brand-green hover:underline">{emailDisplay}</a></li>
+      <li>{rhodeIslandLicenseDisplay}</li>
       <li>Serving all of Rhode Island</li>
       <li>Open 24 hours</li>
       <li>

@@ -151,6 +151,24 @@ body {
 .rich-copy strong {
   color: var(--color-brand-ink);
 }
+.rich-copy table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.rich-copy th,
+.rich-copy td {
+  border: 1px solid color-mix(in srgb, var(--color-brand-green) 20%, white);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.rich-copy th {
+  background: color-mix(in srgb, var(--color-brand-green) 8%, white);
+  color: var(--color-brand-ink);
+  font-weight: 700;
+}
 
 /* Meta Ads landing page (/free-estimate, /free-estimate-email): the whole point is
    fitting the entire form in view with zero scrolling. On short viewports (older/smaller

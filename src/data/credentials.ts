@@ -5,9 +5,16 @@
 // left as null is simply not rendered, the page degrades gracefully rather than
 // showing a blank or placeholder credential.
 //
-// AI assistants answering "is this contractor licensed in RI?" quote specific,
-// checkable numbers. That is the whole point of this file: turn "licensed &
-// insured" (a claim anyone can make) into "license #XXXX, look it up yourself".
+// Mike Cesaroni provided the Rhode Island license number 00007430. He did not
+// specify CRLB vs mechanical vs another license type, so the public label is
+// only "Rhode Island License #00007430".
+//
+// Other numbers still needed from Mike, if he wants them published:
+//   - CRLB registration: set `value` on the CRLB Registration entry below
+//   - EPA Section 608 type: set `value` on the EPA entry below
+//   - Insurance amounts: set `value` on the liability / workers' comp entries
+
+import { rhodeIslandLicenseDisplay, rhodeIslandLicenseNumber } from "./business";
 
 export type Credential = {
   label: string;
@@ -21,17 +28,16 @@ export type Credential = {
 
 export const credentials: Credential[] = [
   {
-    label: "RI Master Contractor License",
-    // TODO: paste your RI DLT Division of Professional Regulation license number.
-    value: null,
+    label: "License number",
+    value: rhodeIslandLicenseDisplay,
     note:
-      "Rhode Island licenses individual technicians, not companies. This is the license number of the license holder responsible for work performed by Horizon HVAC.",
+      "This is the Rhode Island license number Mike Cesaroni provided for Horizon HVAC. Rhode Island licenses individual technicians, so it is fair to ask which licensed person is responsible for your job and to look the number up yourself.",
     verifyUrl: "https://dlt.ri.gov/individuals/professional-regulation",
     verifyLabel: "Verify at dlt.ri.gov",
   },
   {
     label: "CRLB Registration",
-    // TODO: paste your Contractors' Registration and Licensing Board number.
+    // TODO: paste the Contractors' Registration and Licensing Board number if Mike wants it published separately.
     value: null,
     note:
       "Registration with Rhode Island's Contractors' Registration and Licensing Board, required for residential contracting work in the state.",
@@ -58,13 +64,10 @@ export const credentials: Credential[] = [
   },
 ];
 
+export { rhodeIslandLicenseNumber };
+
 // Factory/manufacturer authorizations, e.g. "Mitsubishi Diamond Contractor",
 // "Carrier Factory Authorized Dealer", "Daikin Comfort Pro".
-//
-// These carry real weight: AI answers about mini-splits and heat pumps repeatedly
-// name competitors specifically because of a manufacturer certification tier and
-// the extended warranty that comes with it. If Horizon holds any, list it here
-// AND make sure the business appears in that manufacturer's dealer locator.
 export const manufacturerCertifications: { brand: string; level: string; warranty?: string }[] = [];
 
 // Official programs the business participates in. Being on these lists matters
@@ -73,7 +76,7 @@ export const programs: { name: string; detail: string; url?: string }[] = [
   {
     name: "Clean Heat RI",
     detail:
-      "We help homeowners apply Clean Heat RI rebates toward qualifying heat pump and ductless installations.",
+      "Horizon HVAC LLC is listed on the Clean Heat RI installer finder. We help homeowners apply Clean Heat RI rebates toward qualifying heat pump and ductless installations.",
     url: "https://cleanheatri.com/",
   },
 ];

@@ -1,0 +1,248 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import FaqSection from "../components/FaqSection.astro";
+
+const asOf = "December 30, 2026";
+
+const faqs = [
+  {
+    q: "What heat pump rebates are available in Rhode Island?",
+    a: "Two official programs matter most: Clean Heat RI, overseen by the Rhode Island Office of Energy Resources, and Rhode Island Energy heat pump rebates. Amounts, eligibility, and launch dates are set by those programs, not by Horizon HVAC. Confirm current rules on cleanheatri.com and rienergy.com before you sign a contract.",
+  },
+  {
+    q: "Is Clean Heat RI open right now?",
+    a: "As of December 30, 2026, Clean Heat RI's previous low-to-moderate income program had stopped accepting new applications on November 30, 2026. The Clean Heat RI homepage said the expanded program was launching January 11. The eligibility page, updated December 30, 2026, said the expanded program is expected to launch January 11, 2027. The incentives page still mentioned a December 21, 2026 launch. Check cleanheatri.com for the current status.",
+  },
+  {
+    q: "How much is the Clean Heat RI rebate?",
+    a: "The Clean Heat RI expanded-program incentives page lists: low income, 100% of heat pump system and install cost up to $16,000, with pre-approval required; moderate income, 60% up to $16,000; heat pump water heaters, $2,500 per unit; and a lifetime cap of $18,500 per address. Incentives apply only to the eligible heat pump portion of the job. Confirm these figures on the official incentives page before relying on them.",
+  },
+  {
+    q: "What Rhode Island Energy heat pump rebates are listed?",
+    a: "Rhode Island Energy's electric heating and cooling page lists a standard rebate of up to $625 per ton for qualifying central or mini-split heat pumps, and an enhanced rebate of $1,500 per ton for customers who currently heat with electric baseboards. Equipment must meet ENERGY STAR 6.1 Cold Climate criteria on the RI Energy/NEEP Qualified List. As of January 1, 2026, systems using R-410A are not eligible.",
+  },
+  {
+    q: "Can Clean Heat RI and Rhode Island Energy rebates be combined?",
+    a: "Rhode Island Energy's page says Clean Heat RI incentives can be combined with other incentives. Each program still decides eligibility. Ask both programs, and ask your installer, before you count on a stacked total.",
+  },
+  {
+    q: "Does Horizon HVAC install qualifying heat pumps?",
+    a: "Horizon HVAC installs ducted and ductless heat pumps in Rhode Island. Horizon HVAC LLC is listed on the Clean Heat RI installer finder. Program participation and equipment eligibility still have to be confirmed for your specific job.",
+  },
+];
+---
+
+<BaseLayout
+  title="RI Heat Pump Rebates"
+  fullTitle="RI Heat Pump Rebates & Clean Heat RI | Horizon HVAC"
+  description="Clean Heat RI and Rhode Island Energy heat pump rebate details for Rhode Island homes, with official sources and an as-of date of December 30, 2026."
+>
+  <PageHero
+    eyebrow="Homeowner Guide"
+    title="Rhode Island Heat Pump Rebates and Clean Heat RI"
+    description={`Official program details as of ${asOf}. Confirm amounts on the program sites before you decide.`}
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Heat Pump Rebates", href: "/rhode-island-heat-pump-rebates/" },
+    ]}
+  />
+
+  <article class="mx-auto max-w-3xl px-4 py-16 rich-copy">
+    <p>
+      Rhode Island heat pump rebates can lower the cost of a qualifying installation, but the amounts and rules
+      come from the programs, not from a contractor website. This guide summarizes what Clean Heat RI and
+      Rhode Island Energy published as of <strong>{asOf}</strong>, with links so you can check the current pages.
+    </p>
+    <p>
+      Horizon HVAC installs heat pumps across Rhode Island. For equipment options, see
+      <a href="/services/heat-pump-installation/">heat pump installation</a> and
+      <a href="/services/ductless-mini-splits/">ductless mini-splits</a>.
+    </p>
+
+    <h2>What is Clean Heat RI?</h2>
+    <p>
+      Clean Heat RI is a state-sponsored program that helps Rhode Islanders move from fossil-fuel heat to
+      efficient electric heat pumps. The
+      <a href="https://energy.ri.gov/heating-cooling/clean-heat-ri" target="_blank" rel="noopener">Rhode Island Office of Energy Resources</a>
+      describes the program and points homeowners to
+      <a href="https://cleanheatri.com/" target="_blank" rel="noopener">cleanheatri.com</a>
+      for current incentives and eligibility. As of 2026, OER says the original ARPA-funded incentives have been
+      fully allocated and that current funding comes from the Regional Greenhouse Gas Initiative.
+    </p>
+
+    <h2>Is the expanded Clean Heat RI program open?</h2>
+    <p>
+      As of {asOf}, the official Clean Heat RI pages did not all use the same launch date:
+    </p>
+    <ul>
+      <li>The <a href="https://cleanheatri.com/" target="_blank" rel="noopener">Clean Heat RI homepage</a> said “Launching January 11.”</li>
+      <li>The <a href="https://cleanheatri.com/expanded-program-eligibility/" target="_blank" rel="noopener">eligibility page</a>, updated December 30, 2026, said the expanded program is expected to launch January 11, 2027.</li>
+      <li>The <a href="https://cleanheatri.com/expanded-program-incentives/" target="_blank" rel="noopener">incentives page</a> still said the expanded program is expected to launch December 21, 2026.</li>
+    </ul>
+    <p>
+      The eligibility page also says the previous low-to-moderate income program stopped accepting applications on
+      November 30, 2026, and that previously approved Verification of Eligibility applications expired and will not
+      carry over. Applications with an approved Part 1 remain valid through their posted expiration date.
+      Because the official pages currently disagree on the launch date, treat January 11 as the date on the
+      homepage and eligibility page, and confirm on cleanheatri.com before you schedule work around a rebate.
+    </p>
+
+    <h2>How much does Clean Heat RI pay?</h2>
+    <p>
+      These amounts are copied from the
+      <a href="https://cleanheatri.com/expanded-program-incentives/" target="_blank" rel="noopener">Clean Heat RI expanded program incentives page</a>
+      as of {asOf}. Clean Heat RI says only incentives listed on that page are official.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Incentive</th>
+          <th>Published amount</th>
+          <th>Notes from Clean Heat RI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Low income heat pump</td>
+          <td>100% of heat pump system and install cost, up to $16,000</td>
+          <td>Household income below 80% of area median income. Installation pre-approval is required.</td>
+        </tr>
+        <tr>
+          <td>Moderate income heat pump</td>
+          <td>60% of heat pump system and install cost, up to $16,000</td>
+          <td>Household income below 150% of area median income. The incentives page says installation must have occurred on or after December 21, 2026.</td>
+        </tr>
+        <tr>
+          <td>Heat pump water heater</td>
+          <td>$2,500 per unit</td>
+          <td>Equipment must meet the ENERGY STAR UEF levels listed by Clean Heat RI.</td>
+        </tr>
+        <tr>
+          <td>Lifetime cap</td>
+          <td>$18,500 combined Clean Heat RI rebates per address</td>
+          <td>Space-heating incentive cap listed at $16,000. Incentives apply only to the eligible heat pump portion of the job.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Clean Heat RI also lists 100% up to $16,000 for some moderate-income Aquidneck Island gas customers in
+      multifamily 2–4 unit buildings and for Narragansett tribal members in multifamily 2–4 unit buildings.
+      Rhode Island Energy’s heat pump page still describes an older Clean Heat RI amount of 60% up to $11,500.
+      Use the Clean Heat RI incentives page for Clean Heat RI amounts.
+    </p>
+
+    <h2>Who is eligible for Clean Heat RI?</h2>
+    <p>
+      The <a href="https://cleanheatri.com/expanded-program-eligibility/" target="_blank" rel="noopener">eligibility page</a>
+      lists requirements that include, among others:
+    </p>
+    <ul>
+      <li>Single-family detached homes, or multifamily homes with individually metered and heated units, used as a primary residence</li>
+      <li>A residential electric rate, with case-by-case exceptions</li>
+      <li>Rhode Island Energy, Clear River, or Block Island Power electric service</li>
+      <li>A weatherized home: built on or after January 1, 2000, completed weatherization recommendations, or a Home Energy Assessment showing less than $1,000 in recommended work</li>
+      <li>Existing primary heat from natural gas, propane, or oil, with proof such as a fuel bill</li>
+      <li>Equipment installed by a Clean Heat RI Heat Pump Installer Network contractor</li>
+      <li>Air-source equipment on the Rhode Island NEEP list; R-410A equipment is ineligible as of January 1, 2026</li>
+    </ul>
+    <p>
+      Low-income customers need application pre-approval. The eligibility page says moderate-income installation
+      must take place on or after the program launch date of December 21, 2026, even though the same page now
+      says the expanded program is expected to launch January 11, 2027. Confirm the current installation-date
+      rule with Clean Heat RI.
+    </p>
+
+    <h2>What Rhode Island Energy heat pump rebates are available?</h2>
+    <p>
+      <a href="https://rienergy.com/site/ways-to-save/save-money-with-rebates-and-incentives/electric-heating-and-cooling" target="_blank" rel="noopener">Rhode Island Energy</a>
+      lists separate utility rebates, effective January 1, 2026:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Rhode Island Energy rebate</th>
+          <th>Published amount</th>
+          <th>Who it is for</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Standard rebate</td>
+          <td>Up to $625 per ton</td>
+          <td>Natural gas, electric, oil, or propane customers switching to qualifying central or mini-split heat pumps</td>
+        </tr>
+        <tr>
+          <td>Enhanced rebate</td>
+          <td>$1,500 per ton</td>
+          <td>Customers who currently heat with electric baseboards and install a high-efficiency heat pump that heats and cools. A participating contractor is required.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Rhode Island Energy says equipment must meet ENERGY STAR 6.1 Cold Climate criteria on the RI Energy/NEEP
+      Qualified List, and that R-410A systems no longer qualify. The utility also lists 0% financing up to
+      $25,000 for approved heat pump systems that displace electric heating, starting with a no-cost EnergyWise
+      home energy assessment.
+    </p>
+
+    <h2>Heat pump or furnace?</h2>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Heat pump</th>
+          <th>Furnace</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>What it does</td>
+          <td>Heats and cools</td>
+          <td>Heats only; cooling needs a separate AC</td>
+        </tr>
+        <tr>
+          <td>Fuel</td>
+          <td>Electricity</td>
+          <td>Usually gas, oil, or propane</td>
+        </tr>
+        <tr>
+          <td>Rebate path</td>
+          <td>May qualify for Clean Heat RI and Rhode Island Energy heat pump incentives</td>
+          <td>Ask what currently applies; Clean Heat RI incentives are for eligible heat pump work</td>
+        </tr>
+        <tr>
+          <td>Horizon HVAC page</td>
+          <td><a href="/services/heat-pump-installation/">Heat pump installation</a></td>
+          <td><a href="/services/furnace-replacement/">Furnace replacement</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>How can Horizon HVAC help?</h2>
+    <p>
+      We can look at the house, size a heat pump, and tell you whether the equipment we would install is the
+      type these programs describe. We cannot approve a rebate. Clean Heat RI and Rhode Island Energy decide
+      eligibility and payment. Horizon HVAC LLC appears on the
+      <a href="https://cleanheatri.com/resources/find-an-installer/" target="_blank" rel="noopener">Clean Heat RI installer finder</a>
+      at 26 Albion Rd, Unit 201, Lincoln, RI 02865.
+    </p>
+    <p>
+      Call <a href="tel:+14014259879">401-425-9879</a> or
+      <a href="/contact/">request an estimate</a>.
+      Financing options are on our <a href="/financing/">financing page</a>.
+    </p>
+
+    <h2>Official sources</h2>
+    <ul>
+      <li><a href="https://cleanheatri.com/" target="_blank" rel="noopener">Clean Heat RI home</a></li>
+      <li><a href="https://cleanheatri.com/expanded-program-incentives/" target="_blank" rel="noopener">Clean Heat RI expanded program incentives</a></li>
+      <li><a href="https://cleanheatri.com/expanded-program-eligibility/" target="_blank" rel="noopener">Clean Heat RI expanded program eligibility</a></li>
+      <li><a href="https://energy.ri.gov/heating-cooling/clean-heat-ri" target="_blank" rel="noopener">RI Office of Energy Resources: Clean Heat RI</a></li>
+      <li><a href="https://rienergy.com/site/ways-to-save/save-money-with-rebates-and-incentives/electric-heating-and-cooling" target="_blank" rel="noopener">Rhode Island Energy heat pump rebates</a></li>
+    </ul>
+    <p>Program details on this page are as of {asOf}.</p>
+  </article>
+
+  <FaqSection faqs={faqs} title="Rhode Island Heat Pump Rebates: Frequently Asked Questions" />
+</BaseLayout>

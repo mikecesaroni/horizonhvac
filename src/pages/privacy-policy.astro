@@ -1,19 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
-import { phoneDisplay, phoneTel } from "../data/business";
+import { addressDisplay, emailDisplay, phoneDisplay, phoneTel } from "../data/business";
 
 // Privacy policy. Linked from Meta lead forms (privacy policy URL) and Google/GoHighLevel
-// SMS compliance. Plain small-business policy; effective date is the day this page shipped.
-// No street address is published on purpose (service-area business), so the contact line
-// is email + phone only. Update the effective date whenever the text changes.
+// SMS compliance. Plain small-business policy. Update the effective date whenever the text changes.
 
-const effectiveDate = "December 11, 2026";
-const contactEmail = "mike@horizonhvacinc.com";
+const effectiveDate = "December 30, 2026";
+const contactEmail = emailDisplay;
 
-const metaTitle = "Privacy Policy | Horizon Heating, Cooling & Comfort";
+const metaTitle = "Privacy Policy | Horizon HVAC Rhode Island";
 const metaDescription =
-  "How Horizon Heating, Cooling & Comfort (formerly Horizon HVAC) in Rhode Island collects, uses and protects your information, including website forms, lead forms, calls and text messages.";
+  "How Horizon HVAC in Rhode Island collects, uses and protects your information, including website forms, lead forms, calls and text messages.";
 ---
 
 <BaseLayout title="Privacy Policy" fullTitle={metaTitle} description={metaDescription}>
@@ -21,9 +19,9 @@ const metaDescription =
 
   <section class="mx-auto max-w-3xl px-4 py-16 text-brand-ink/80 leading-relaxed">
     <p>
-      This Privacy Policy explains how Horizon Heating, Cooling &amp; Comfort (formerly Horizon HVAC), a heating and
-      cooling company serving Rhode Island ("Horizon," "we," "us" or "our"), collects, uses and protects your personal
-      information when you visit our website, fill out one of our forms, or contact us by phone, text or email.
+      This Privacy Policy explains how Horizon HVAC, a heating and cooling company serving Rhode Island ("Horizon,"
+      "we," "us" or "our"), collects, uses and protects your personal information when you visit our website, fill out
+      one of our forms, or contact us by phone, text or email.
     </p>
 
     <h2 class="mt-10 text-2xl font-bold text-brand-ink">Information we collect</h2>
@@ -123,10 +121,11 @@ const metaDescription =
     </p>
 
     <h2 class="mt-10 text-2xl font-bold text-brand-ink">Contact us</h2>
-    <p class="mt-3">Questions about this policy or your information? Contact Horizon Heating, Cooling &amp; Comfort:</p>
+    <p class="mt-3">Questions about this policy or your information? Contact Horizon HVAC:</p>
     <ul class="mt-3 space-y-1">
       <li>Email: <a href={`mailto:${contactEmail}`} class="font-semibold text-brand-green hover:underline">{contactEmail}</a></li>
       <li>Phone: <a href={phoneTel} class="font-semibold text-brand-green hover:underline">{phoneDisplay}</a></li>
+      <li>{addressDisplay}</li>
       <li>Serving all of Rhode Island</li>
     </ul>
   </section>
